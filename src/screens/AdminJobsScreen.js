@@ -119,7 +119,7 @@ function ResumeCard({ item, onShowResume, onForward }) {
         </View>
       )}
 
-      <View style={{ marginBottom: 12, backgroundColor: isDarkMode ? '#1C251F' : '#F8F6F2', padding: 10, borderRadius: 10, borderWidth: 1, borderColor: theme.border }}>
+      <View style={{ marginBottom: 12, backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC', padding: 10, borderRadius: 10, borderWidth: 1, borderColor: theme.border }}>
         {Boolean(item.domain) && (
           <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
             <Ionicons name="grid-outline" size={13} color={theme.textMuted} />
@@ -543,7 +543,7 @@ export default function AdminJobsScreen({ navigation, route }) {
             <View style={[s.modalContent, { maxWidth: 440, borderRadius: 20, padding: 22 }]}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', justifyContent: 'center', alignItems: 'center', marginRight: 10 }}>
+                  <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', justifyContent: 'center', alignItems: 'center', marginRight: 10 }}>
                     <Ionicons name="mail" size={18} color={theme.primary} />
                   </View>
                   <Text style={{ fontSize: 17, fontWeight: '800', color: theme.text }}>Forward Candidate</Text>
@@ -554,7 +554,7 @@ export default function AdminJobsScreen({ navigation, route }) {
               </View>
 
               {selectedCandidate && (
-                <View style={{ backgroundColor: isDarkMode ? '#1C251F' : '#F8F6F2', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: theme.border, marginBottom: 14 }}>
+                <View style={{ backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: theme.border, marginBottom: 14 }}>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: theme.text }}>{selectedCandidate.name}</Text>
                   <Text style={{ fontSize: 12, color: theme.textSecondary, marginTop: 2 }}>
                     {selectedCandidate.institution || 'Alumni Network'} • {selectedCandidate.department || 'General'}
@@ -652,7 +652,7 @@ export default function AdminJobsScreen({ navigation, route }) {
             <View style={s.modalContent}>
               <Text style={{ fontSize: 18, fontWeight: '800', color: theme.text, marginBottom: 16, textAlign: 'center' }}>Select Work Mode</Text>
               {WORK_MODES.map(mode => (
-                <TouchableOpacity key={mode} style={[s.modalOption, fMode === mode && { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4' }]} activeOpacity={0.7} onPress={() => { setFMode(mode); setModalVisible(false); }}>
+                <TouchableOpacity key={mode} style={[s.modalOption, fMode === mode && { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF' }]} activeOpacity={0.7} onPress={() => { setFMode(mode); setModalVisible(false); }}>
                   <Text style={{ fontSize: 15, fontWeight: '600', color: fMode === mode ? theme.primary : theme.text }}>{mode}</Text>
                   {fMode === mode && <Ionicons name="checkmark" size={20} color={theme.primary} />}
                 </TouchableOpacity>
@@ -805,29 +805,29 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: theme.card, borderBottomWidth: 1, borderBottomColor: theme.border },
   avatar: { width: 40, height: 40, borderRadius: 20, backgroundColor: theme.primary, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   avatarText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
-  searchBar: { flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: isDarkMode ? '#1C251F' : '#F8F6F2', borderRadius: 10, paddingHorizontal: 12, height: 40, borderWidth: 1, borderColor: theme.border, marginRight: 8 },
+  searchBar: { flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC', borderRadius: 10, paddingHorizontal: 12, height: 40, borderWidth: 1, borderColor: theme.border, marginRight: 8 },
   searchInput: { flex: 1, fontSize: 14, color: theme.text, padding: 0 },
   subHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: theme.card, borderBottomWidth: 1, borderBottomColor: theme.border },
   subTitle: { fontSize: 18, fontWeight: '800', color: theme.text },
-  backBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: isDarkMode ? '#1C251F' : '#F8F6F2', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border },
+  backBtn: { width: 40, height: 40, borderRadius: 12, backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border },
 
   // Job Card
   jobCard: { backgroundColor: theme.card, borderRadius: 16, padding: 16, marginBottom: 14, borderWidth: 1, borderColor: theme.border, shadowColor: theme.text, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 6, elevation: 2 },
   jobCardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  jobLogo: { width: 48, height: 48, borderRadius: 14, backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', alignItems: 'center', justifyContent: 'center', marginRight: 12, borderWidth: 1, borderColor: isDarkMode ? 'rgba(52, 211, 153, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
+  jobLogo: { width: 48, height: 48, borderRadius: 14, backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', alignItems: 'center', justifyContent: 'center', marginRight: 12, borderWidth: 1, borderColor: isDarkMode ? 'rgba(59, 130, 246, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
   jobRole: { fontSize: 16, fontWeight: '700', color: theme.text },
   jobCompany: { fontSize: 13, fontWeight: '600', color: theme.textSecondary, marginTop: 2 },
   badgeRow: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10 },
-  badge: { backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5, marginRight: 8, marginBottom: 6, borderWidth: 1, borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1' },
-  badgeText: { fontSize: 12, fontWeight: '700', color: isDarkMode ? '#D4A373' : '#B88758' },
+  badge: { backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5, marginRight: 8, marginBottom: 6, borderWidth: 1, borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85' },
+  badgeText: { fontSize: 12, fontWeight: '700', color: isDarkMode ? '#CAA025' : '#CAA025' },
   statsRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: theme.border },
   statItem: { flexDirection: 'row', alignItems: 'center', marginRight: 20 },
   statText: { fontSize: 13, fontWeight: '600', color: theme.textSecondary, marginLeft: 6 },
-  viewMoreBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 10, backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', borderWidth: 1, borderColor: isDarkMode ? 'rgba(52, 211, 153, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
+  viewMoreBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 10, backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', borderWidth: 1, borderColor: isDarkMode ? 'rgba(59, 130, 246, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
   viewMoreText: { fontSize: 14, fontWeight: '700', color: theme.primary, marginRight: 6 },
 
   // Detail
-  detailLogo: { width: 80, height: 80, borderRadius: 20, backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: isDarkMode ? 'rgba(52, 211, 153, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
+  detailLogo: { width: 80, height: 80, borderRadius: 20, backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: isDarkMode ? 'rgba(59, 130, 246, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
   detailRole: { fontSize: 22, fontWeight: '800', color: theme.text, textAlign: 'center', marginBottom: 4 },
   detailCompany: { fontSize: 16, fontWeight: '600', color: theme.textSecondary, textAlign: 'center', marginBottom: 16 },
   statCard: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: theme.card, borderRadius: 14, paddingVertical: 16, marginHorizontal: 6, borderWidth: 1, borderColor: theme.border },
@@ -837,9 +837,9 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
 
   // Resume
   resumeAvatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: theme.primary, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  resumeAvatarImage: { width: 44, height: 44, borderRadius: 22, marginRight: 12, backgroundColor: isDarkMode ? '#1C251F' : '#F0FDF4', borderWidth: 1, borderColor: theme.border },
+  resumeAvatarImage: { width: 44, height: 44, borderRadius: 22, marginRight: 12, backgroundColor: isDarkMode ? '#131D38' : '#EFF6FF', borderWidth: 1, borderColor: theme.border },
   resumeCard: { backgroundColor: theme.card, borderRadius: 16, padding: 16, marginBottom: 14, borderWidth: 1, borderColor: theme.border },
-  skillPill: { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5, marginRight: 8, marginBottom: 6, borderWidth: 1, borderColor: isDarkMode ? 'rgba(52, 211, 153, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
+  skillPill: { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5, marginRight: 8, marginBottom: 6, borderWidth: 1, borderColor: isDarkMode ? 'rgba(59, 130, 246, 0.3)' : 'rgba(202, 160, 37, 0.4)' },
   resumeActionBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: theme.primary, marginRight: 8 },
   banner: { backgroundColor: theme.primary, marginHorizontal: 16, marginTop: 16, borderRadius: 16, padding: 20 },
   bannerBtn: { backgroundColor: theme.card, borderRadius: 10, paddingHorizontal: 20, paddingVertical: 10, marginRight: 12 },
@@ -856,7 +856,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
 
   // FABs
   fab: { position: 'absolute', bottom: Platform.OS === 'ios' ? 110 : 90, right: 20, width: 56, height: 56, borderRadius: 16, backgroundColor: theme.primary, alignItems: 'center', justifyContent: 'center', elevation: 6, shadowColor: theme.primary, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 },
-  resumeFab: { position: 'absolute', bottom: Platform.OS === 'ios' ? 40 : 24, right: 20, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 14, borderRadius: 16, backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED', borderWidth: 1, borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1', elevation: 6, shadowColor: theme.text, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 8 },
+  resumeFab: { position: 'absolute', bottom: Platform.OS === 'ios' ? 40 : 24, right: 20, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 14, borderRadius: 16, backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB', borderWidth: 1, borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85', elevation: 6, shadowColor: theme.text, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 8 },
 
   // Filter Styles
   filterSummaryBar: {
@@ -942,12 +942,12 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     paddingBottom: 4,
   },
   pill: {
-    backgroundColor: isDarkMode ? '#1C251F' : '#FAF4ED',
+    backgroundColor: isDarkMode ? '#131D38' : '#FAF5EB',
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1',
+    borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85',
   },
   pillActive: {
     backgroundColor: theme.primary,
@@ -956,7 +956,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   pillText: {
     fontSize: 13,
     fontWeight: '700',
-    color: isDarkMode ? '#D4A373' : '#B88758',
+    color: isDarkMode ? '#CAA025' : '#CAA025',
   },
   pillTextActive: {
     color: '#FFFFFF',

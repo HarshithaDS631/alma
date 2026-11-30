@@ -435,7 +435,7 @@ const AdminEventsScreen = ({ navigation, route }) => {
           {(() => {
             const isSelectedRsvpd = registeredEventIds.has(String(selectedEvent.id));
             return (
-              <View style={[styles.detailSection, { backgroundColor: isSelectedRsvpd ? (isDarkMode ? '#064E3B' : '#F0FDF4') : (isDarkMode ? '#1E293B' : '#F8FAFC'), borderWidth: 1.5, borderColor: isSelectedRsvpd ? '#0F2C59' : theme.border }]}>
+              <View style={[styles.detailSection, { backgroundColor: isSelectedRsvpd ? (isDarkMode ? '#0E1F3D' : '#EFF6FF') : (isDarkMode ? '#1E293B' : '#F8FAFC'), borderWidth: 1.5, borderColor: isSelectedRsvpd ? '#0F2C59' : theme.border }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                     <Ionicons name={isSelectedRsvpd ? "checkmark-circle" : "calendar"} size={22} color={isSelectedRsvpd ? "#0F2C59" : theme.primary} />
@@ -443,8 +443,8 @@ const AdminEventsScreen = ({ navigation, route }) => {
                       {isSelectedRsvpd ? 'Registration Confirmed' : 'Event Attendance'}
                     </Text>
                   </View>
-                  <View style={{ backgroundColor: isSelectedRsvpd ? '#DCFCE7' : (isDarkMode ? '#334155' : '#E2E8F0'), paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
-                    <Text style={{ fontSize: 11, fontWeight: '700', color: isSelectedRsvpd ? '#03543F' : theme.textSecondary }}>
+                  <View style={{ backgroundColor: isSelectedRsvpd ? '#E0E7FF' : (isDarkMode ? '#334155' : '#E2E8F0'), paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: isSelectedRsvpd ? '#0F2C59' : theme.textSecondary }}>
                       {isSelectedRsvpd ? 'Attending ✓' : 'Open for RSVP'}
                     </Text>
                   </View>
@@ -476,7 +476,7 @@ const AdminEventsScreen = ({ navigation, route }) => {
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={{
-                      backgroundColor: isDarkMode ? '#1E293B' : '#F0FDF4',
+                      backgroundColor: isDarkMode ? '#1E293B' : '#EFF6FF',
                       borderWidth: 1,
                       borderColor: isDarkMode ? '#334155' : '#CBD5E1',
                       paddingHorizontal: 14,
@@ -769,7 +769,7 @@ const AdminEventsScreen = ({ navigation, route }) => {
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
-                      backgroundColor: isItemRsvpd ? (isDarkMode ? 'rgba(5, 150, 105, 0.2)' : '#DEF7EC') : theme.primary,
+                      backgroundColor: isItemRsvpd ? (isDarkMode ? 'rgba(15, 44, 89, 0.2)' : '#EFF6FF') : theme.primary,
                       borderWidth: isItemRsvpd ? 1 : 0,
                       borderColor: isItemRsvpd ? '#0F2C59' : 'transparent',
                       paddingHorizontal: 14,
@@ -783,9 +783,9 @@ const AdminEventsScreen = ({ navigation, route }) => {
                     <Ionicons 
                       name={isItemRsvpd ? "checkmark-circle" : "calendar"} 
                       size={15} 
-                      color={isItemRsvpd ? (isDarkMode ? '#CAA025' : "#03543F") : "#FFFFFF"} 
+                      color={isItemRsvpd ? (isDarkMode ? '#CAA025' : "#0F2C59") : "#FFFFFF"} 
                     />
-                    <Text style={{ fontSize: 12, fontWeight: '700', color: isItemRsvpd ? (isDarkMode ? '#CAA025' : "#03543F") : "#FFFFFF" }}>
+                    <Text style={{ fontSize: 12, fontWeight: '700', color: isItemRsvpd ? (isDarkMode ? '#CAA025' : "#0F2C59") : "#FFFFFF" }}>
                       {isItemRsvpd ? 'Attending ✓' : 'RSVP / Register'}
                     </Text>
                   </TouchableOpacity>
@@ -963,7 +963,7 @@ const getStyles = (theme) => StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.card },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: theme.card, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' },
   headerAvatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center', marginRight: 10 },
-  headerAvatarText: { color: theme.card, fontSize: 14, fontWeight: '800' },
+  headerAvatarText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
   searchBar: { flex: 1, flexDirection: 'row', alignItems: 'center', backgroundColor: '#F1F5F9', borderRadius: 10, paddingHorizontal: 12, height: 36 },
   searchInput: { flex: 1, fontSize: 14, color: theme.text, padding: 0 },
   headerIcons: { flexDirection: 'row', alignItems: 'center', marginLeft: 10 },
@@ -972,7 +972,7 @@ const getStyles = (theme) => StyleSheet.create({
   listContent: { padding: 16, paddingBottom: 100 },
   eventCard: { backgroundColor: theme.card, borderRadius: 16, padding: 16, marginBottom: 14, borderWidth: 1, borderColor: theme.border, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.03, shadowRadius: 8, elevation: 1 },
   eventCardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
-  eventIconCircle: { width: 40, height: 40, borderRadius: 12, backgroundColor: '#F0FDF4', justifyContent: 'center', alignItems: 'center', marginRight: 12 },
+  eventIconCircle: { width: 40, height: 40, borderRadius: 12, backgroundColor: '#EFF6FF', justifyContent: 'center', alignItems: 'center', marginRight: 12 },
   eventTitle: { fontSize: 15, fontWeight: '700', color: theme.text },
   eventMeta: { fontSize: 12, color: theme.textSecondary, marginTop: 2 },
   eventDesc: { fontSize: 13, color: '#475569', lineHeight: 19, marginBottom: 14 },
@@ -992,14 +992,14 @@ const getStyles = (theme) => StyleSheet.create({
   editorHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: theme.border },
   editorTitleText: { fontSize: 17, fontWeight: '700', color: theme.text },
   postBtn: { backgroundColor: theme.primary, paddingHorizontal: 18, paddingVertical: 8, borderRadius: 8 },
-  postBtnText: { color: theme.card, fontSize: 14, fontWeight: '700' },
+  postBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
   editorBody: { flex: 1, padding: 20 },
   inputGroup: { marginBottom: 18 },
   inputLabel: { fontSize: 13, fontWeight: '700', color: '#475569', marginBottom: 8 },
   textInput: { backgroundColor: theme.background, borderWidth: 1, borderColor: theme.border, borderRadius: 12, paddingHorizontal: 16, height: 48, fontSize: 15, color: theme.text },
   // Detail View
   detailTopCard: { alignItems: 'center', backgroundColor: theme.card, borderRadius: 16, padding: 24, marginBottom: 16, borderWidth: 1, borderColor: theme.border },
-  detailIconCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: '#F0FDF4', justifyContent: 'center', alignItems: 'center', marginBottom: 16, borderWidth: 2, borderColor: '#DCFCE7' },
+  detailIconCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: '#EFF6FF', justifyContent: 'center', alignItems: 'center', marginBottom: 16, borderWidth: 2, borderColor: '#E0E7FF' },
   detailTitle: { fontSize: 20, fontWeight: '800', color: theme.text, textAlign: 'center', marginBottom: 12 },
   detailBadgeRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' },
   detailBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.background, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, marginRight: 8, marginBottom: 6, borderWidth: 1, borderColor: theme.border },
@@ -1031,7 +1031,7 @@ const getStyles = (theme) => StyleSheet.create({
   attachmentPreview: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
@@ -1063,7 +1063,7 @@ const getStyles = (theme) => StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1119,7 +1119,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.primary,
   },
   filterButtonTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   filterModalOverlay: {
     flex: 1,
@@ -1185,7 +1185,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: '#475569',
   },
   pillTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   applyButton: {
     backgroundColor: theme.primary,
@@ -1199,7 +1199,7 @@ const getStyles = (theme) => StyleSheet.create({
   applyButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.card,
+    color: '#FFFFFF',
   },
 });
 

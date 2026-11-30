@@ -97,7 +97,12 @@ const AppHeader = ({
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         {leftExtraAction}
         <TouchableOpacity
-          onPress={() => navigation?.navigate?.('Home')}
+          onPress={() => {
+            const roleNorm = (currentUser?.role || '').toLowerCase();
+            if (roleNorm.includes('super')) navigation?.navigate?.('SADashboard');
+            else if (roleNorm.includes('admin') || currentRoute.startsWith('Admin')) navigation?.navigate?.('AdminHome');
+            else navigation?.navigate?.('Home');
+          }}
           activeOpacity={0.8}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
           accessibilityLabel="Home"

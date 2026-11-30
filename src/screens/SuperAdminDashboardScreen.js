@@ -48,14 +48,14 @@ const INSTITUTIONS = [
   { id: '14', name: 'RV Institute of Technology and Management', shortName: 'RVITM', location: 'Bengaluru, Karnataka', established: 2019, totalAlumni: 4230, registeredUsers: 1580, admins: 3, status: 'Active', color: '#1E3A5F' },
   { id: '15', name: 'RV-Skills', shortName: 'RVSK', location: 'Bengaluru, Karnataka', established: 1999, totalAlumni: 1500, registeredUsers: 400, admins: 2, status: 'Active', color: '#0F2C59' },
   { id: '16', name: 'RV College of Architecture', shortName: 'RVCA', location: 'Bengaluru, Karnataka', established: 1992, totalAlumni: 2800, registeredUsers: 980, admins: 2, status: 'Active', color: '#0A192F' },
-  { id: '17', name: 'RV Institute of Management', shortName: 'RVIM', location: 'Bengaluru, Karnataka', established: 1999, totalAlumni: 3500, registeredUsers: 1240, admins: 3, status: 'Active', color: '#0891B2' },
+  { id: '17', name: 'RV Institute of Management', shortName: 'RVIM', location: 'Bengaluru, Karnataka', established: 1999, totalAlumni: 3500, registeredUsers: 1240, admins: 3, status: 'Active', color: '#1E3A8A' },
   { id: '18', name: 'MKPM RV Institute of Legal Studies', shortName: 'RVILS', location: 'Bengaluru, Karnataka', established: 2018, totalAlumni: 950, registeredUsers: 380, admins: 2, status: 'Active', color: '#DC2626' },
   { id: '19', name: 'RV Teachers College', shortName: 'RVTC', location: 'Bengaluru, Karnataka', established: 1954, totalAlumni: 3200, registeredUsers: 640, admins: 2, status: 'Active', color: '#CAA025' },
   { id: '20', name: 'D.A. Pandu Memorial RV Dental College', shortName: 'DAPMRV', location: 'Bengaluru, Karnataka', established: 1992, totalAlumni: 2400, registeredUsers: 870, admins: 2, status: 'Active', color: '#0F2C59' },
   { id: '21', name: 'RV College of Physiotherapy', shortName: 'RVCP', location: 'Bengaluru, Karnataka', established: 2003, totalAlumni: 1700, registeredUsers: 580, admins: 2, status: 'Active', color: '#BE185D' },
-  { id: '22', name: 'RV College of Nursing', shortName: 'RVCN', location: 'Bengaluru, Karnataka', established: 2003, totalAlumni: 1500, registeredUsers: 490, admins: 2, status: 'Active', color: '#0D9488' },
-  { id: '23', name: 'NMKRV College', shortName: 'NMKRV', location: 'Bengaluru, Karnataka', established: 1973, totalAlumni: 15000, registeredUsers: 490, admins: 2, status: 'Active', color: '#0D9488' },
-  { id: '24', name: 'SSMRV College', shortName: 'SSMRV', location: 'Bengaluru, Karnataka', established: 1984, totalAlumni: 12000, registeredUsers: 490, admins: 2, status: 'Active', color: '#0D9488' },
+  { id: '22', name: 'RV College of Nursing', shortName: 'RVCN', location: 'Bengaluru, Karnataka', established: 2003, totalAlumni: 1500, registeredUsers: 490, admins: 2, status: 'Active', color: '#1E3A8A' },
+  { id: '23', name: 'NMKRV College', shortName: 'NMKRV', location: 'Bengaluru, Karnataka', established: 1973, totalAlumni: 15000, registeredUsers: 490, admins: 2, status: 'Active', color: '#1E3A8A' },
+  { id: '24', name: 'SSMRV College', shortName: 'SSMRV', location: 'Bengaluru, Karnataka', established: 1984, totalAlumni: 12000, registeredUsers: 490, admins: 2, status: 'Active', color: '#1E3A8A' },
   { id: '25', name: 'RV University, Bengaluru Campus', shortName: 'RVU_BLR', location: 'Bengaluru, Karnataka', established: 2021, totalAlumni: 1200, registeredUsers: 450, admins: 3, status: 'Active', color: '#0A192F' },
   { id: '26', name: 'RV University, Mysuru Campus', shortName: 'RVU_MYS', location: 'Mysuru, Karnataka', established: 2024, totalAlumni: 0, registeredUsers: 0, admins: 3, status: 'Active', color: '#0A192F' },
 ];
@@ -112,17 +112,17 @@ const INITIAL_NETWORK_SETTINGS = {
   'RVIS': { institutionName: 'RV International School', shortTitle: 'RVIS', website: 'https://rvis.edu.in', established: '1999', location: 'Bengaluru, Karnataka', primaryColor: '#e67e22', secondaryColor: '#f39c12', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Teachers', batchmatesText: 'Schoolmates', manualApproval: true, emailVouching: false, allowUnverified: false, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: true, displayMentorship: false, displayAlumniCard: true, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVU': { institutionName: 'RV University', shortTitle: 'RVU', website: 'https://rvu.edu.in', established: '2021', location: 'Bengaluru, Karnataka', primaryColor: '#0A192F', secondaryColor: '#CAA025', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Classmates', manualApproval: true, emailVouching: true, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: true, displayMentorship: true, displayAlumniCard: true, welcomeEmailEnabled: true, whatsappEnabled: true },
   'RVCA': { institutionName: 'RV College of Architecture', shortTitle: 'RVCA', website: 'https://rvca.edu.in', established: '1992', location: 'Bengaluru, Karnataka', primaryColor: '#0A192F', secondaryColor: '#CAA025', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
-  'RVIM': { institutionName: 'RV Institute of Management', shortTitle: 'RVIM', website: 'https://rvim.edu.in', established: '1999', location: 'Bengaluru, Karnataka', primaryColor: '#0891B2', secondaryColor: '#22D3EE', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Classmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: true, displayMentorship: true, displayAlumniCard: true, welcomeEmailEnabled: true, whatsappEnabled: false },
+  'RVIM': { institutionName: 'RV Institute of Management', shortTitle: 'RVIM', website: 'https://rvim.edu.in', established: '1999', location: 'Bengaluru, Karnataka', primaryColor: '#1E3A8A', secondaryColor: '#22D3EE', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Classmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: true, displayMentorship: true, displayAlumniCard: true, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVILS': { institutionName: 'RV Institute of Legal Studies', shortTitle: 'RVILS', website: 'https://rvils.edu.in', established: '2018', location: 'Bengaluru, Karnataka', primaryColor: '#DC2626', secondaryColor: '#F87171', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: false, displayJobs: true, displayEvents: true, displayGroups: false, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'DAPMRV': { institutionName: 'DAPM RV Dental College', shortTitle: 'DAPMRV', website: 'https://rvdentalcollege.org', established: '1992', location: 'Bengaluru, Karnataka', primaryColor: '#0F2C59', secondaryColor: '#CAA025', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
-  'RVCN': { institutionName: 'RV College of Nursing', shortTitle: 'RVCN', website: 'https://rvnursing.edu.in', established: '2003', location: 'Bengaluru, Karnataka', primaryColor: '#0D9488', secondaryColor: '#2DD4BF', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: false, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
+  'RVCN': { institutionName: 'RV College of Nursing', shortTitle: 'RVCN', website: 'https://rvnursing.edu.in', established: '2003', location: 'Bengaluru, Karnataka', primaryColor: '#1E3A8A', secondaryColor: '#2DD4BF', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: false, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVCP': { institutionName: 'RV College of Physiotherapy', shortTitle: 'RVCP', website: 'https://rvphysiotherapy.edu.in', established: '2003', location: 'Bengaluru, Karnataka', primaryColor: '#BE185D', secondaryColor: '#F472B6', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: false, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVTC': { institutionName: 'RV Teachers College', shortTitle: 'RVTC', website: 'https://rvtc.edu.in', established: '1954', location: 'Bengaluru, Karnataka', primaryColor: '#CAA025', secondaryColor: '#A78BFA', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: false, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVTTI': { institutionName: 'RV Teachers Training Institute', shortTitle: 'RVTTI', website: 'https://rvtti.edu.in', established: '1940', location: 'Bengaluru, Karnataka', primaryColor: '#0F2C59', secondaryColor: '#CAA025', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: false, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
-  'NMKRV': { institutionName: 'NMKRV College for Women', shortTitle: 'NMKRV', website: 'https://nmkrv.edu.in', established: '1973', location: 'Bengaluru, Karnataka', primaryColor: '#EC4899', secondaryColor: '#F472B6', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
+  'NMKRV': { institutionName: 'NMKRV College for Women', shortTitle: 'NMKRV', website: 'https://nmkrv.edu.in', established: '1973', location: 'Bengaluru, Karnataka', primaryColor: '#CAA025', secondaryColor: '#F472B6', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'SSMRV': { institutionName: 'SSMRV College', shortTitle: 'SSMRV', website: 'https://ssmrv.edu.in', established: '1982', location: 'Bengaluru, Karnataka', primaryColor: '#0F2C59', secondaryColor: '#CAA025', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Faculty', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: true, displayJobs: true, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: true, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVPS': { institutionName: 'RV Public School', shortTitle: 'RVPS', website: 'https://rvps.edu.in', established: '1992', location: 'Bengaluru, Karnataka', primaryColor: '#6B7280', secondaryColor: '#9CA3AF', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Teachers', batchmatesText: 'Schoolmates', manualApproval: true, emailVouching: false, allowUnverified: false, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: false, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
-  'RVS': { institutionName: 'RV School', shortTitle: 'RVS', website: 'https://rvschool.edu.in', established: '1940', location: 'Bengaluru, Karnataka', primaryColor: '#064E3B', secondaryColor: '#0F2C59', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Teachers', batchmatesText: 'Schoolmates', manualApproval: true, emailVouching: false, allowUnverified: false, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: false, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
+  'RVS': { institutionName: 'RV School', shortTitle: 'RVS', website: 'https://rvschool.edu.in', established: '1940', location: 'Bengaluru, Karnataka', primaryColor: '#0E1F3D', secondaryColor: '#0F2C59', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Teachers', batchmatesText: 'Schoolmates', manualApproval: true, emailVouching: false, allowUnverified: false, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: false, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
   'RVLH': { institutionName: 'RV Learning Hub', shortTitle: 'RVLH', website: 'https://rvlearninghub.com', established: '2020', location: 'Bengaluru, Karnataka', primaryColor: '#111827', secondaryColor: '#374151', alumniText: 'Alumni', studentsText: 'Students', facultyText: 'Teachers', batchmatesText: 'Batchmates', manualApproval: true, emailVouching: false, allowUnverified: false, displayJobs: false, displayEvents: true, displayGroups: true, displayMemories: true, displayDonations: false, displayMentorship: false, displayAlumniCard: false, welcomeEmailEnabled: true, whatsappEnabled: false },
 };
 
@@ -131,13 +131,13 @@ const MASTER_BATCHES = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', 
 const MASTER_COMPANIES = ['Cisco Systems', 'Accenture', 'Qualcomm', 'Infosys', 'Wipro', 'TCS', 'IBM', 'Amazon', 'Google', 'Microsoft', 'Oracle', 'SAP'];
 
 const panelItems = [
-  { id: '0', title: 'Alumni Portals', icon: 'grid-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'alumni_portals_grid', desc: 'Select institution to access dedicated alumni networks' },
-  { id: '1', title: 'Administrator', icon: 'person-add-outline', color: '#FAF4ED', iconColor: '#C89565', moduleName: 'administrator', desc: 'Manage institution administrators' },
-  { id: '2', title: 'Network Settings', icon: 'settings-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'network_settings', desc: 'AlmaConnect-style institution configs' },
-  { id: '3', title: 'Bulk Import', icon: 'cloud-upload-outline', color: '#FAF4ED', iconColor: '#C89565', moduleName: 'bulk_import', desc: 'Bulk import alumni profiles via CSV' },
-  { id: '4', title: 'Logs/Stats', icon: 'bar-chart-outline', color: '#F0FDF4', iconColor: '#0A192F', moduleName: 'logs_stats', desc: 'Database, visitors, jobs & email charts' },
-  { id: '5', title: 'Admin Activities', icon: 'time-outline', color: '#FAF4ED', iconColor: '#B88758', moduleName: 'admin_activities', desc: 'Audit log of actions taken by admins' },
-  { id: '6', title: 'Master List', icon: 'list-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'master_list', desc: 'Institutions, locations, batches & companies' },
+  { id: '0', title: 'Alumni Portals', icon: 'grid-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'alumni_portals_grid', desc: 'Select institution to access dedicated alumni networks' },
+  { id: '1', title: 'Administrator', icon: 'person-add-outline', color: '#FAF5EB', iconColor: '#CAA025', moduleName: 'administrator', desc: 'Manage institution administrators' },
+  { id: '2', title: 'Network Settings', icon: 'settings-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'network_settings', desc: 'AlmaConnect-style institution configs' },
+  { id: '3', title: 'Bulk Import', icon: 'cloud-upload-outline', color: '#FAF5EB', iconColor: '#CAA025', moduleName: 'bulk_import', desc: 'Bulk import alumni profiles via CSV' },
+  { id: '4', title: 'Logs/Stats', icon: 'bar-chart-outline', color: '#EFF6FF', iconColor: '#0A192F', moduleName: 'logs_stats', desc: 'Database, visitors, jobs & email charts' },
+  { id: '5', title: 'Admin Activities', icon: 'time-outline', color: '#FAF5EB', iconColor: '#CAA025', moduleName: 'admin_activities', desc: 'Audit log of actions taken by admins' },
+  { id: '6', title: 'Master List', icon: 'list-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'master_list', desc: 'Institutions, locations, batches & companies' },
 ];
 
 const MOCK_POSTS = [];
@@ -324,7 +324,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
           fullName: 'RV Institute of Management',
           subtitle: 'Bengaluru, Karnataka • Est. 1999',
           logo: 'IM',
-          color: '#0891B2',
+          color: '#1E3A8A',
         };
       case 'RVILS':
         return {
@@ -373,7 +373,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
           fullName: 'NMKRV College for Women',
           subtitle: 'Bengaluru, Karnataka • Est. 1973',
           logo: 'NK',
-          color: '#EC4899',
+          color: '#CAA025',
         };
       case 'SSMRV':
         return {
@@ -394,7 +394,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
           fullName: 'RV School',
           subtitle: 'Bengaluru, Karnataka • Est. 1940',
           logo: 'RS',
-          color: '#064E3B',
+          color: '#0E1F3D',
         };
       case 'RVLH':
         return {
@@ -517,7 +517,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
       <View key={post.id} style={styles.postCard}>
         {/* Post header */}
         <View style={styles.postHeader}>
-          <View style={[styles.postUserAvatar, post.isAnnouncement && { backgroundColor: '#DCFCE7', borderColor: theme.warning }]}>
+          <View style={[styles.postUserAvatar, post.isAnnouncement && { backgroundColor: '#E0E7FF', borderColor: theme.warning }]}>
             <Text style={[styles.postAvatarText, post.isAnnouncement && { color: '#0F2C59' }]}>{post.avatar}</Text>
           </View>
           <View style={styles.postUserInfo}>
@@ -1328,9 +1328,9 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
                   
                   <View style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center' }}>
                     {check.verified ? (
-                      <View style={{ backgroundColor: '#DEF7EC', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, flexDirection: 'row', alignItems: 'center' }}>
-                        <Ionicons name="checkmark-circle" size={13} color="#03543F" style={{ marginRight: 4 }} />
-                        <Text style={{ fontSize: 11, color: '#03543F', fontWeight: '700' }}>✓ Verified DB Match</Text>
+                      <View style={{ backgroundColor: '#EFF6FF', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, flexDirection: 'row', alignItems: 'center' }}>
+                        <Ionicons name="checkmark-circle" size={13} color="#0F2C59" style={{ marginRight: 4 }} />
+                        <Text style={{ fontSize: 11, color: '#0F2C59', fontWeight: '700' }}>✓ Verified DB Match</Text>
                       </View>
                     ) : (
                       <View style={{ backgroundColor: '#FDE8E8', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, flexDirection: 'row', alignItems: 'center' }}>
@@ -1984,7 +1984,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               <View style={styles.chartBarRow}>
                 <Text style={styles.chartBarLabel}>Updates</Text>
                 <View style={styles.chartBarTrack}>
-                  <View style={[styles.chartBarFill, { width: '60%', backgroundColor: theme.secondary || '#C89565' }]} />
+                  <View style={[styles.chartBarFill, { width: '60%', backgroundColor: theme.secondary || '#CAA025' }]} />
                 </View>
                 <Text style={styles.chartBarValue}>60%</Text>
               </View>
@@ -2052,7 +2052,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               <View style={styles.chartBarRow}>
                 <Text style={styles.chartBarLabel}>Jobs</Text>
                 <View style={styles.chartBarTrack}>
-                  <View style={[styles.chartBarFill, { width: '90%', backgroundColor: theme.secondary || '#C89565' }]} />
+                  <View style={[styles.chartBarFill, { width: '90%', backgroundColor: theme.secondary || '#CAA025' }]} />
                 </View>
                 <Text style={styles.chartBarValue}>97.6%</Text>
               </View>
@@ -2124,7 +2124,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               <View style={styles.chartBarRow}>
                 <Text style={styles.chartBarLabel}>Unregister</Text>
                 <View style={styles.chartBarTrack}>
-                  <View style={[styles.chartBarFill, { width: '71%', backgroundColor: theme.secondary || '#C89565' }]} />
+                  <View style={[styles.chartBarFill, { width: '71%', backgroundColor: theme.secondary || '#CAA025' }]} />
                 </View>
                 <Text style={styles.chartBarValue}>71%</Text>
               </View>
@@ -2265,7 +2265,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               <View style={styles.chartBarRow}>
                 <Text style={styles.chartBarLabel}>Clicked</Text>
                 <View style={styles.chartBarTrack}>
-                  <View style={[styles.chartBarFill, { width: '3.7%', backgroundColor: theme.secondary || '#C89565' }]} />
+                  <View style={[styles.chartBarFill, { width: '3.7%', backgroundColor: theme.secondary || '#CAA025' }]} />
                 </View>
                 <Text style={styles.chartBarValue}>3.7%</Text>
               </View>
@@ -2482,7 +2482,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
     const portalList = [
       { id: 'Mediacell', name: 'Mediacell', fullName: 'Mediacell', icon: 'videocam', color: '#0F2C59' },
       { id: 'RV School', name: 'RVS', fullName: 'RV School', icon: 'school', color: '#0F2C59' },
-      { id: 'RV Girls High School', name: 'RVGHS', fullName: 'RV Girls High School', icon: 'school', color: '#EC4899' },
+      { id: 'RV Girls High School', name: 'RVGHS', fullName: 'RV Girls High School', icon: 'school', color: '#CAA025' },
       { id: 'RV Public School', name: 'RVPS', fullName: 'RV Public School', icon: 'school', color: '#0F2C59' },
       { id: 'RV Learning Hub', name: 'RVLH', fullName: 'RV Learning Hub', icon: 'book', color: '#CAA025' },
       { id: 'SSMRV PU College', name: 'SSMRVPU', fullName: 'SSMRV PU College', icon: 'book', color: '#0F2C59' },
@@ -2502,7 +2502,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
       { id: 'RV Teachers College', name: 'RVTC', fullName: 'RV Teachers College', icon: 'people', color: '#0F2C59' },
       { id: 'D.A. Pandu Memorial RV Dental College', name: 'DAPMRV', fullName: 'D.A. Pandu Memorial RV Dental College', icon: 'medkit', color: '#14B8A6' },
       { id: 'RV College of Physiotherapy', name: 'RVCP', fullName: 'RV College of Physiotherapy', icon: 'fitness', color: '#CAA025' },
-      { id: 'RV College of Nursing', name: 'RVCN', fullName: 'RV College of Nursing', icon: 'pulse', color: '#EC4899' },
+      { id: 'RV College of Nursing', name: 'RVCN', fullName: 'RV College of Nursing', icon: 'pulse', color: '#CAA025' },
       { id: 'NMKRV College', name: 'NMKRV', fullName: 'NMKRV College', icon: 'grid', color: '#CAA025' },
       { id: 'SSMRV College', name: 'SSMRV', fullName: 'SSMRV College', icon: 'grid', color: '#0F2C59' },
       { id: 'RV University, Bengaluru Campus', name: 'RVU_BLR', fullName: 'RV University, Bengaluru Campus', icon: 'ribbon', color: '#0F2C59' },
@@ -2732,7 +2732,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
           <View style={{ flex: 3 }}>
              <View style={{ backgroundColor: theme.card, borderRadius: 16, padding: 20, elevation: 2, borderWidth: 1, borderColor: theme.border, alignItems: 'center', marginBottom: 24 }}>
                <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center', marginBottom: 12, shadowColor: theme.primary, shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 3 }}>
-                 <Text style={{ fontSize: 24, fontWeight: '800', color: theme.card }}>SA</Text>
+                 <Text style={{ fontSize: 24, fontWeight: '800', color: '#FFFFFF' }}>SA</Text>
                </View>
                <Text style={{ fontSize: 18, fontWeight: '800', color: theme.text }}>Super Admin</Text>
                <Text style={{ fontSize: 13, color: theme.textSecondary, textAlign: 'center', marginTop: 4 }}>Global Administrator</Text>
@@ -2764,8 +2764,8 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
                     style={[
                       styles.gridCard, 
                       { 
-                        backgroundColor: isDarkMode ? (item.color === '#FAF4ED' ? '#241B15' : '#14251B') : item.color, 
-                        borderColor: isDarkMode ? (item.color === '#FAF4ED' ? 'rgba(212, 163, 115, 0.35)' : 'rgba(52, 211, 153, 0.25)') : (item.color === '#FAF4ED' ? '#E8D4C1' : '#CBD5E1'),
+                        backgroundColor: isDarkMode ? (item.color === '#FAF5EB' ? '#1A150A' : '#0E1F3D') : item.color, 
+                        borderColor: isDarkMode ? (item.color === '#FAF5EB' ? 'rgba(202, 160, 37, 0.35)' : 'rgba(59, 130, 246, 0.25)') : (item.color === '#FAF5EB' ? '#E6CA85' : '#CBD5E1'),
                         width: width > 768 && !isDesktop ? '31%' : '48%' 
                       }
                     ]}
@@ -2773,7 +2773,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
                     activeOpacity={0.7}
                   >
                     <View style={[styles.gridIconBg, { backgroundColor: theme.card }]}>
-                      <Ionicons name={item.icon} size={24} color={isDarkMode && item.iconColor === '#C89565' ? '#D4A373' : (isDarkMode && item.iconColor === '#0F2C59' ? '#CAA025' : item.iconColor)} />
+                      <Ionicons name={item.icon} size={24} color={isDarkMode && item.iconColor === '#CAA025' ? '#CAA025' : (isDarkMode && item.iconColor === '#0F2C59' ? '#CAA025' : item.iconColor)} />
                     </View>
                     <Text style={styles.gridCardTitle}>{item.title}</Text>
                     <Text style={styles.gridCardDesc} numberOfLines={2}>{item.desc}</Text>
@@ -2795,7 +2795,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               <Text style={{ fontSize: 16, fontWeight: '800', color: theme.text, marginBottom: 16 }}>Global Stats</Text>
               
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={{ width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', marginRight: 12 }}>
+                <View style={{ width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', marginRight: 12 }}>
                   <Ionicons name="business-outline" size={20} color={theme.primary} />
                 </View>
                 <View>
@@ -2805,8 +2805,8 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               </View>
 
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={{ width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED', marginRight: 12 }}>
-                  <Ionicons name="newspaper-outline" size={20} color={isDarkMode ? '#D4A373' : '#B88758'} />
+                <View style={{ width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB', marginRight: 12 }}>
+                  <Ionicons name="newspaper-outline" size={20} color={isDarkMode ? '#CAA025' : '#CAA025'} />
                 </View>
                 <View>
                   <Text style={{ fontSize: 18, fontWeight: '700', color: theme.text }}>{actualStats.posts}</Text>
@@ -2815,7 +2815,7 @@ const SuperAdminDashboardScreen = ({ navigation, route }) => {
               </View>
 
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={{ width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', marginRight: 12 }}>
+                <View style={{ width: 38, height: 38, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', marginRight: 12 }}>
                   <Ionicons name="calendar-outline" size={20} color={theme.primary} />
                 </View>
                 <View>
@@ -2862,7 +2862,7 @@ const getStyles = (theme) => StyleSheet.create({
     marginRight: 10,
   },
   headerAvatarTextAdminStyle: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '700',
   },
@@ -2927,7 +2927,7 @@ const getStyles = (theme) => StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   profileBtn: {
     padding: 2,
@@ -3058,7 +3058,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: '#0A192F',
   },
   instChip: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -3096,7 +3096,7 @@ const getStyles = (theme) => StyleSheet.create({
   btnDangerText: {
     fontSize: 12.5,
     fontWeight: '600',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   btnSuccess: {
     paddingHorizontal: 12,
@@ -3107,7 +3107,7 @@ const getStyles = (theme) => StyleSheet.create({
   btnSuccessText: {
     fontSize: 12.5,
     fontWeight: '600',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   // Selector style
   selectorWrapper: {
@@ -3143,7 +3143,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.textSecondary,
   },
   selectorChipTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   // Subtabs
   subTabsHeader: {
@@ -3201,7 +3201,7 @@ const getStyles = (theme) => StyleSheet.create({
     marginBottom: 8,
   },
   countBadge: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E0E7FF',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
@@ -3233,7 +3233,7 @@ const getStyles = (theme) => StyleSheet.create({
   healthStatusBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(5, 150, 105, 0.15)',
+    backgroundColor: 'rgba(15, 44, 89, 0.15)',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
@@ -3260,7 +3260,7 @@ const getStyles = (theme) => StyleSheet.create({
   summaryValue: {
     fontSize: 22,
     fontWeight: '800',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   summaryLabel: {
     fontSize: 11,
@@ -3299,7 +3299,7 @@ const getStyles = (theme) => StyleSheet.create({
   instBadgeCircleText: {
     fontSize: 12,
     fontWeight: '800',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   instCardTitle: {
     fontSize: 14.5,
@@ -3316,7 +3316,7 @@ const getStyles = (theme) => StyleSheet.create({
     borderRadius: 6,
   },
   statusActive: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E0E7FF',
   },
   statusActiveText: {
     fontSize: 10,
@@ -3324,7 +3324,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: '#0F2C59',
   },
   statusPending: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E0E7FF',
   },
   statusPendingText: {
     fontSize: 10,
@@ -3416,7 +3416,7 @@ const getStyles = (theme) => StyleSheet.create({
   btnPrimaryText: {
     fontSize: 14,
     fontWeight: '700',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   btnActionTop: {
     backgroundColor: theme.primary,
@@ -3432,7 +3432,7 @@ const getStyles = (theme) => StyleSheet.create({
   btnActionTopText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   // Modal layout
   modalBg: {
@@ -3480,7 +3480,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.textSecondary,
   },
   pickerChipTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   passwordInputWrap: {
     flexDirection: 'row',
@@ -3648,7 +3648,7 @@ const getStyles = (theme) => StyleSheet.create({
     alignItems: 'center',
   },
   btnApplyText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 12.5,
     fontWeight: '700',
   },
@@ -3761,13 +3761,13 @@ const getStyles = (theme) => StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 8,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     justifyContent: 'center',
     alignItems: 'center',
   },
   alertBanner: {
     flexDirection: 'row',
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     borderWidth: 1,
     borderColor: '#CBD5E1',
     borderRadius: 12,
@@ -3847,7 +3847,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.textMuted,
   },
   spamCountDotText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 9,
     fontWeight: '800',
   },
@@ -3956,7 +3956,7 @@ const getStyles = (theme) => StyleSheet.create({
   dropdownLogoText: {
     fontSize: 12,
     fontWeight: '800',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   dropdownCampusName: {
     fontSize: 14,
@@ -4027,7 +4027,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.background,
   },
   dropdownOptionActive: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     borderColor: theme.primary,
   },
   dropdownOptionLogo: {
@@ -4040,7 +4040,7 @@ const getStyles = (theme) => StyleSheet.create({
   dropdownOptionLogoText: {
     fontSize: 13,
     fontWeight: '800',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   dropdownOptionText: {
     fontSize: 14,
@@ -4129,7 +4129,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: '#0A192F',
   },
   followBtnTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   postContent: {
     fontSize: 14,
@@ -4280,7 +4280,7 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.textSecondary,
   },
   placementCountBadge: {
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
@@ -4368,7 +4368,7 @@ const getStyles = (theme) => StyleSheet.create({
     marginBottom: 2,
   },
   announcementBadge: {
-    backgroundColor: '#DCFCE7',
+    backgroundColor: '#E0E7FF',
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 6,

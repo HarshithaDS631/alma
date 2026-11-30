@@ -174,12 +174,12 @@ const getStyles = (theme) => StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
     borderWidth: 2,
-    borderColor: '#DCFCE7',
+    borderColor: '#E0E7FF',
   },
   title: {
     fontSize: 28,
@@ -218,7 +218,7 @@ const getStyles = (theme) => StyleSheet.create({
   },
   filledInput: {
     borderColor: theme.primary,
-    backgroundColor: '#F0FDF4',
+    backgroundColor: '#EFF6FF',
   },
   timerContainer: {
     alignItems: 'center',
@@ -259,7 +259,7 @@ const getStyles = (theme) => StyleSheet.create({
     alignItems: 'center',
   },
   buttonText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },

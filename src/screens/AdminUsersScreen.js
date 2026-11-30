@@ -59,7 +59,7 @@ const checkDatabaseVerification = (name, batchYear, joiningYear, institution) =>
 const FRIENDS_DATA = [];
 const COMMUNITIES_DATA = [];
 
-const AVATAR_COLORS = ['#0F2C59', '#C89565', '#0A192F', '#D4A373', '#CAA025', '#B88758'];
+const AVATAR_COLORS = ['#0F2C59', '#CAA025', '#0A192F', '#CAA025', '#CAA025', '#CAA025'];
 
 const BATCH_OPTIONS = ['All', '2015', '2017', '2018', '2019', '2020', '2021', '2022', '2023'];
 const BRANCH_OPTIONS = ['All', 'CSE', 'ECE', 'ISE', 'MBA', 'ME', 'EEE'];
@@ -472,9 +472,9 @@ const AdminUsersScreen = ({ navigation, route }) => {
             ) : (() => {
               const isVerified = matches.some(m => m.confidence === 'HIGH');
               const boxStyle = isVerified
-                ? { backgroundColor: '#DEF7EC', borderColor: '#31C48D' }
+                ? { backgroundColor: '#EFF6FF', borderColor: '#1E3A8A' }
                 : { backgroundColor: '#FEF3C7', borderColor: '#CAA025' };
-              const textColor = isVerified ? '#03543F' : '#C5A059';
+              const textColor = isVerified ? '#0F2C59' : '#C5A059';
               return (
                 <View style={{ padding: 8, borderRadius: 8, marginTop: 4, borderWidth: 1, ...boxStyle }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2, gap: 4 }}>
@@ -658,7 +658,7 @@ const AdminUsersScreen = ({ navigation, route }) => {
           contentContainerStyle={styles.listContent}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={() => (
-            <View style={{ backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', borderColor: isDarkMode ? 'rgba(52, 211, 153, 0.3)' : '#CBD5E1', borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', borderColor: isDarkMode ? 'rgba(59, 130, 246, 0.3)' : '#CBD5E1', borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <View style={{ flex: 1, marginRight: 8 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <Ionicons name="document-text" size={16} color={theme.primary} />
@@ -860,7 +860,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     alignItems: 'center',
   },
   headerAvatarText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -959,7 +959,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     color: theme.primary,
   },
   filterButtonTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   listContent: {
     paddingHorizontal: 16,
@@ -984,7 +984,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     alignItems: 'center',
   },
   friendAvatarText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -1078,7 +1078,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     color: theme.primary,
   },
   joinedBtnText: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   joinedIcon: {
     marginRight: 4,
@@ -1147,12 +1147,12 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     paddingBottom: 4,
   },
   pill: {
-    backgroundColor: isDarkMode ? '#1C251F' : '#FAF4ED',
+    backgroundColor: isDarkMode ? '#131D38' : '#FAF5EB',
     borderRadius: 20,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1',
+    borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85',
   },
   pillActive: {
     backgroundColor: theme.primary,
@@ -1161,10 +1161,10 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   pillText: {
     fontSize: 13,
     fontWeight: '600',
-    color: isDarkMode ? '#D4A373' : '#B88758',
+    color: isDarkMode ? '#CAA025' : '#CAA025',
   },
   pillTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
   applyButton: {
     backgroundColor: theme.primary,
@@ -1177,7 +1177,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   applyButtonText: {
     fontSize: 15,
     fontWeight: '700',
-    color: theme.card,
+    color: '#FFFFFF',
   },
   superAdminSelector: {
     flexDirection: 'row',
@@ -1201,9 +1201,9 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
-    backgroundColor: isDarkMode ? '#1C251F' : '#FAF4ED',
+    backgroundColor: isDarkMode ? '#131D38' : '#FAF5EB',
     borderWidth: 1,
-    borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1',
+    borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85',
   },
   selectorChipActive: {
     backgroundColor: theme.primary,
@@ -1212,10 +1212,10 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   selectorChipText: {
     fontSize: 11,
     fontWeight: '700',
-    color: isDarkMode ? '#D4A373' : '#B88758',
+    color: isDarkMode ? '#CAA025' : '#CAA025',
   },
   selectorChipTextActive: {
-    color: theme.card,
+    color: '#FFFFFF',
   },
 });
 

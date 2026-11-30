@@ -25,10 +25,12 @@ import * as ImagePicker from 'expo-image-picker';
 import { getPosts, createPost, likePost, deletePost } from '../services/postService';
 import { uploadFile, getImageUrl } from '../services/uploadService';
 import getInitials from '../lib/getInitials';
+import AppHeader from '../components/AppHeader';
+import UserAvatar from '../components/UserAvatar';
 
 const AdminHomeScreen = ({ navigation }) => {
   const { theme, isDarkMode } = useTheme();
-  const styles = getStyles(theme);
+  const styles = getStyles(theme, isDarkMode);
 
   const { width } = useWindowDimensions();
   const isWeb = Platform.OS === 'web';
@@ -241,6 +243,58 @@ const AdminHomeScreen = ({ navigation }) => {
     }
   };
 
+  const filteredPosts = searchText.trim()
+    ? posts.filter(p =>
+        (p.content || '').toLowerCase().includes(searchText.toLowerCase()) ||
+        (p.user || '').toLowerCase().includes(searchText.toLowerCase())
+      )
+    : posts;
+
+  const renderAdminHeroBanner = () => (
+    <View style={styles.heroBannerCard}>
+      <View style={styles.heroBannerGoldTopLine} />
+      <View style={styles.heroBannerBody}>
+        <View style={styles.heroBannerBadgePill}>
+          <Ionicons name="shield-checkmark" size={13} color="#CAA025" style={{ marginRight: 5 }} />
+          <Text style={styles.heroBannerBadgeText}>OFFICIAL INSTITUTION ADMIN PORTAL</Text>
+        </View>
+        <Text style={styles.heroInstitutionName}>{userInstitution}</Text>
+        <Text style={styles.heroSpecialtyText}>
+          Manage alumni verifications, publish institutional updates, and curate career & campus events.
+        </Text>
+        <View style={styles.heroBannerActionsRow}>
+          <TouchableOpacity
+            style={styles.heroBannerPrimaryBtn}
+            onPress={() => navigation.navigate('AdminUsers')}
+            activeOpacity={0.85}
+          >
+            <Ionicons name="people" size={15} color="#0A192F" style={{ marginRight: 6 }} />
+            <Text style={styles.heroBannerPrimaryBtnText}>Users & Approvals</Text>
+            <Ionicons name="arrow-forward" size={13} color="#0A192F" style={{ marginLeft: 5 }} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.heroBannerSecondaryBtn}
+            onPress={() => openModal('post', null)}
+            activeOpacity={0.85}
+          >
+            <Ionicons name="create-outline" size={15} color="#CAA025" style={{ marginRight: 6 }} />
+            <Text style={styles.heroBannerSecondaryBtnText}>Share Post</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.heroBannerSecondaryBtn}
+            onPress={() => navigation.navigate('AdminPanel')}
+            activeOpacity={0.85}
+          >
+            <Ionicons name="grid-outline" size={15} color="#CAA025" style={{ marginRight: 6 }} />
+            <Text style={styles.heroBannerSecondaryBtnText}>Admin Console</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
+
   // ─── Sub-components ────────────────────────────────────
   const renderPostCard = (post) => (
     <View key={post.id} style={styles.postCard}>
@@ -250,11 +304,18 @@ const AdminHomeScreen = ({ navigation }) => {
           <Text style={styles.avatarText}>{post.avatar}</Text>
         </View>
         <View style={styles.postUserInfo}>
-          <Text style={styles.postUserName}>{post.user}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+            <Text style={styles.postUserName}>{post.user}</Text>
+            <Ionicons name="checkmark-circle" size={15} color="#CAA025" />
+          </View>
           <Text style={styles.postUserRole}>{post.role}</Text>
         </View>
+        <View style={styles.categoryBadge}>
+          <Ionicons name="school" size={11} color={isDarkMode ? '#FDE68A' : '#CAA025'} style={{ marginRight: 4 }} />
+          <Text style={styles.categoryBadgeText}>CAMPUS UPDATE</Text>
+        </View>
         <TouchableOpacity
-          style={{ padding: 6, marginLeft: 8 }}
+          style={{ padding: 6, marginLeft: 6 }}
           activeOpacity={0.7}
           onPress={() => handleDeletePost(post.id)}
         >
@@ -262,9 +323,16 @@ const AdminHomeScreen = ({ navigation }) => {
         </TouchableOpacity>
       </View>
 
+      {/* Text-only content body above actions (matches Alumni Dashboard) */}
+      {post.content && !post.image ? (
+        <View style={{ paddingHorizontal: 16, paddingBottom: 10 }}>
+          <Text style={styles.postContent}>{post.content}</Text>
+        </View>
+      ) : null}
+
       {/* Post image */}
       {post.image ? (
-        <Image source={{ uri: post.image }} style={[styles.postImage, { width: '100%', height: contentWidth * 0.65 }]} />
+        <Image source={{ uri: post.image }} style={[styles.postImage, { width: '100%', height: contentWidth * 0.62 }]} />
       ) : null}
 
       {/* Action row */}
@@ -273,29 +341,29 @@ const AdminHomeScreen = ({ navigation }) => {
           <TouchableOpacity onPress={() => toggleLike(post.id)} activeOpacity={0.6}>
             <Ionicons
               name={likedPosts[post.id] ? 'heart' : 'heart-outline'}
-              size={26}
-              color={likedPosts[post.id] ? theme.danger : theme.text}
+              size={25}
+              color={likedPosts[post.id] ? '#FF3040' : theme.text}
             />
           </TouchableOpacity>
           <TouchableOpacity style={styles.actionBtn} activeOpacity={0.6} onPress={() => openModal('comments', post)}>
-            <Ionicons name="chatbubble-outline" size={24} color={theme.text} />
+            <Ionicons name="chatbubble-outline" size={23} color={theme.text} />
           </TouchableOpacity>
           <TouchableOpacity style={styles.actionBtn} activeOpacity={0.6} onPress={() => openModal('reshare', post)}>
-            <Ionicons name="repeat-outline" size={26} color={theme.text} />
+            <Ionicons name="repeat-outline" size={25} color={theme.text} />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionBtn}
             onPress={() => openModal('share', post)}
             activeOpacity={0.6}
           >
-            <Ionicons name="paper-plane-outline" size={24} color={theme.text} />
+            <Ionicons name="paper-plane-outline" size={23} color={theme.text} />
           </TouchableOpacity>
         </View>
         <TouchableOpacity onPress={() => toggleBookmark(post.id)} activeOpacity={0.6}>
           <Ionicons
             name={bookmarkedPosts[post.id] ? 'bookmark' : 'bookmark-outline'}
-            size={24}
-            color={bookmarkedPosts[post.id] ? theme.primary : theme.text}
+            size={23}
+            color={bookmarkedPosts[post.id] ? '#CAA025' : theme.text}
           />
         </TouchableOpacity>
       </View>
@@ -305,9 +373,11 @@ const AdminHomeScreen = ({ navigation }) => {
         <Text style={styles.likesText}>
           {post.likes} {post.likes === 1 ? 'like' : 'likes'}
         </Text>
-        <Text style={styles.postContent} numberOfLines={2}>
-          {post.content}
-        </Text>
+        {post.content && post.image ? (
+          <Text style={styles.postContent} numberOfLines={3}>
+            {post.content}
+          </Text>
+        ) : null}
         {post.commentsCount > 0 && (
           <TouchableOpacity style={styles.commentBtn} onPress={() => openModal('comments', post)}>
             <Text style={styles.viewCommentsText}>
@@ -315,7 +385,7 @@ const AdminHomeScreen = ({ navigation }) => {
             </Text>
           </TouchableOpacity>
         )}
-        <Text style={styles.timeText}>{post.time}</Text>
+        <Text style={styles.timeText}>{post.time ? String(post.time).toUpperCase() : 'JUST NOW'}</Text>
       </View>
     </View>
   );
@@ -324,112 +394,103 @@ const AdminHomeScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+      <AppHeader
+        navigation={navigation}
+        currentRoute="AdminHome"
+        desktopTitle="Admin Dashboard"
+        desktopSubtitle={userInstitution}
+      />
       <View style={webContainerStyle}>
-        
-        {/* ── Header ─────────────────────────────────────── */}
-        <View style={styles.header}>
-          {/* Left – User avatar */}
-          <TouchableOpacity
-            style={[styles.headerAvatar, { overflow: 'hidden', backgroundColor: '#0F2C59', justifyContent: 'center', alignItems: 'center' }]}
-            activeOpacity={0.8}
-            onPress={() => navigation.navigate('AdminProfile')}
-          >
-            {userAvatarUrl ? (
-              <Image 
-                source={{ uri: userAvatarUrl }} 
-                style={{ width: '100%', height: '100%', borderRadius: 18 }} 
-              />
-            ) : (
-              <Text style={styles.headerAvatarText}>{userInitials}</Text>
-            )}
-          </TouchableOpacity>
-
-          {/* Center – Search bar */}
-          <View style={styles.searchBar}>
-            <Ionicons name="search-outline" size={18} color="#94A3B8" style={{ marginRight: 6 }} />
-            <TextInput
-              style={styles.searchInput}
-              placeholder="Search"
-              placeholderTextColor="#94A3B8"
-              value={searchText}
-              onChangeText={setSearchText}
-            />
-          </View>
-
-          {/* Right – Icons */}
-          <View style={styles.headerIcons}>
-            <TouchableOpacity
-              style={styles.headerIconBtn}
-              onPress={() => navigation.navigate('Messages')}
-            >
-              <Ionicons name="chatbubble-ellipses-outline" size={22} color={theme.primary} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.headerIconBtn}
-              onPress={() => navigation.navigate('Notifications')}
-            >
-              <Ionicons name="notifications-outline" size={22} color={theme.primary} />
-            </TouchableOpacity>
-          </View>
-        </View>
-
         {isDesktop ? (
-          // WEB GRID DASHBOARD (3-Column Layout)
+          // WEB GRID DASHBOARD (3-Column Layout matching Alumni Dashboard)
           <View style={{ flex: 1, padding: 24, flexDirection: 'row', gap: 24 }}>
             
-            {/* 1. Left Column: Profile Context */}
+            {/* 1. Left Column: Admin Profile Card */}
             <View style={{ flex: 3 }}>
-              <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 20, elevation: 2, borderWidth: 1, borderColor: theme.border, marginBottom: 24, alignItems: 'center' }}>
-                <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center', marginBottom: 12, shadowColor: theme.primary, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 8 }}>
-                  <Text style={{ fontSize: 24, fontWeight: '700', color: theme.card }}>{userInitials}</Text>
-                </View>
-                <Text style={{ fontSize: 18, fontWeight: '700', color: theme.text }}>{userName}</Text>
-                <Text style={{ fontSize: 13, color: theme.textSecondary, textAlign: 'center', marginTop: 6, lineHeight: 18 }}>{userRole} • {userDepartment}{'\n'}@ {userInstitution}</Text>
-                
-                <View style={{ width: '100%', height: 1, backgroundColor: theme.border, marginVertical: 16 }} />
-                
-                <View style={{ width: '100%', gap: 12 }}>
-                  <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                    <Ionicons name="bookmark-outline" size={18} color={theme.textSecondary} />
-                    <Text style={{ color: theme.text, fontWeight: '600', fontSize: 14 }}>Saved Items</Text>
+              <View style={styles.adminSideCard}>
+                <View style={styles.adminSideCardTopStrip} />
+                <View style={{ padding: 20, alignItems: 'center' }}>
+                  <TouchableOpacity onPress={() => navigation.navigate('AdminProfile')} activeOpacity={0.85} style={{ marginBottom: 12 }}>
+                    <UserAvatar url={userAvatarUrl} name={userName} size={68} ring ringColor="#CAA025" />
                   </TouchableOpacity>
-                  <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }} onPress={() => navigation.navigate('AdminEvents')}>
-                    <Ionicons name="calendar-outline" size={18} color={theme.textSecondary} />
-                    <Text style={{ color: theme.text, fontWeight: '600', fontSize: 14 }}>My Events</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                    <Ionicons name="people-outline" size={18} color={theme.textSecondary} />
-                    <Text style={{ color: theme.text, fontWeight: '600', fontSize: 14 }}>My Network</Text>
-                  </TouchableOpacity>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: theme.text }}>{userName}</Text>
+                    <Ionicons name="checkmark-circle" size={16} color="#CAA025" />
+                  </View>
+                  <View style={styles.adminRoleBadge}>
+                    <Text style={styles.adminRoleBadgeText}>{userRole.toUpperCase()} • {userDepartment}</Text>
+                  </View>
+                  <Text style={{ fontSize: 12.5, color: theme.textSecondary, textAlign: 'center', marginTop: 6 }}>{userInstitution}</Text>
+                  
+                  <View style={{ width: '100%', height: 1, backgroundColor: theme.border, marginVertical: 16 }} />
+                  
+                  <View style={{ width: '100%', gap: 12 }}>
+                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminUsers')}>
+                      <View style={styles.sideQuickIconPod}>
+                        <Ionicons name="people-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
+                      </View>
+                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Alumni Approvals</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminEvents')}>
+                      <View style={styles.sideQuickIconPod}>
+                        <Ionicons name="calendar-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
+                      </View>
+                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Campus Events</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminJobs')}>
+                      <View style={styles.sideQuickIconPod}>
+                        <Ionicons name="briefcase-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
+                      </View>
+                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Career & Jobs</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminProfile')}>
+                      <View style={styles.sideQuickIconPod}>
+                        <Ionicons name="person-circle-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
+                      </View>
+                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Admin Profile</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
               </View>
             </View>
 
             {/* 2. Middle Column: Main Feed */}
             <View style={{ flex: 6 }}>
-              {/* Create Post Widget */}
-              <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 16, elevation: 2, borderWidth: 1, borderColor: theme.border, marginBottom: 24, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center' }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: theme.card }}>{userInitials}</Text>
-                </View>
-                <TouchableOpacity 
-                  style={{ flex: 1, backgroundColor: theme.inputBackground, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 12, borderWidth: 1, borderColor: theme.border }}
-                  onPress={() => openModal('post', null)}
-                >
-                  <Text style={{ color: theme.textMuted, fontSize: 14 }}>Start a post or share an update...</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={{ padding: 8, backgroundColor: theme.background, borderRadius: 20 }}>
-                  <Ionicons name="image-outline" size={20} color={theme.primary} />
-                </TouchableOpacity>
-              </View>
-
               <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
-                {posts.length > 0 ? (
-                  posts.map(post => renderPostCard(post))
+                {/* Search Bar matching Alumni Dashboard */}
+                <View style={[styles.searchBar, { marginRight: 0, marginBottom: 14, height: 44 }]}>
+                  <Ionicons name="search-outline" size={18} color="#64748B" style={{ marginRight: 8 }} />
+                  <TextInput
+                    style={styles.searchInput}
+                    placeholder="Search posts, updates, or alumni..."
+                    placeholderTextColor="#94A3B8"
+                    value={searchText}
+                    onChangeText={setSearchText}
+                  />
+                </View>
+
+                {renderAdminHeroBanner()}
+
+                {/* Create Post Widget */}
+                <View style={styles.composerCard}>
+                  <UserAvatar url={userAvatarUrl} name={userName} size={42} ring ringColor="#CAA025" />
+                  <TouchableOpacity 
+                    style={styles.composerInputTrigger}
+                    onPress={() => openModal('post', null)}
+                  >
+                    <Text style={{ color: theme.textMuted, fontSize: 13.5, fontWeight: '500' }}>Share an institutional announcement or update...</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={styles.composerMediaBtn} onPress={() => openModal('post', null)}>
+                    <Ionicons name="image-outline" size={19} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
+                  </TouchableOpacity>
+                </View>
+
+                {filteredPosts.length > 0 ? (
+                  filteredPosts.map(post => renderPostCard(post))
                 ) : (
-                  <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 32, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: theme.border }}>
-                    <Ionicons name="newspaper-outline" size={44} color={theme.textMuted} />
-                    <Text style={{ fontSize: 16, fontWeight: '700', color: theme.text, marginTop: 12 }}>No Posts Yet</Text>
+                  <View style={styles.emptyFeedCard}>
+                    <Ionicons name="newspaper-outline" size={44} color="#CAA025" />
+                    <Text style={{ fontSize: 16, fontWeight: '800', color: theme.text, marginTop: 12 }}>No Posts Yet</Text>
                     <Text style={{ fontSize: 13, color: theme.textSecondary, textAlign: 'center', marginTop: 4 }}>Posts and announcements published by {userInstitution} will appear here.</Text>
                   </View>
                 )}
@@ -438,93 +499,75 @@ const AdminHomeScreen = ({ navigation }) => {
 
             {/* 3. Right Column: Widgets */}
             <View style={{ flex: 3.5 }}>
-              {/* Suggestions Widget */}
-              <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 16, marginBottom: 24, elevation: 2, borderWidth: 1, borderColor: theme.border }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '700', color: theme.text }}>People you may know</Text>
-                  <TouchableOpacity onPress={() => navigation.navigate('Engage', { tab: 'directory' })} activeOpacity={0.7}>
-                    <Text style={{ fontSize: 13, color: theme.primary, fontWeight: '600' }}>See all</Text>
-                  </TouchableOpacity>
+              <View style={styles.widgetCard}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+                  <Text style={{ fontSize: 15.5, fontWeight: '800', color: theme.text }}>Quick Governance</Text>
+                  <Ionicons name="sparkles" size={16} color="#CAA025" />
                 </View>
-                {suggestions.length > 0 ? (
-                  suggestions.map(s => (
-                    <View key={s.id} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
-                      <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: theme.border, justifyContent: 'center', alignItems: 'center', marginRight: 12 }}>
-                        <Text style={{ fontWeight: '700', color: theme.textSecondary }}>{s.avatar}</Text>
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: theme.text }}>{s.name}</Text>
-                        <Text style={{ fontSize: 12, color: theme.textSecondary }}>{s.subtitle}</Text>
-                      </View>
-                      <TouchableOpacity 
-                        style={[styles.suggestionFollowBtn, followedSuggestions[s.id] && styles.suggestionFollowBtnActive, { paddingHorizontal: 12, paddingVertical: 6 }]}
-                        onPress={() => toggleSuggestionFollow(s.id)}
-                      >
-                        <Text style={[styles.suggestionFollowText, followedSuggestions[s.id] && styles.suggestionFollowTextActive]}>{followedSuggestions[s.id] ? 'Following' : 'Follow'}</Text>
-                      </TouchableOpacity>
-                    </View>
-                  ))
-                ) : (
-                  <Text style={{ fontSize: 13, color: theme.textMuted, textAlign: 'center', paddingVertical: 12 }}>No connection suggestions available.</Text>
-                )}
-              </View>
-
-              {/* Events & Jobs Widget */}
-              <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 16, elevation: 2, borderWidth: 1, borderColor: theme.border }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '700', color: theme.text }}>Opportunities</Text>
-                  <Text style={{ fontSize: 13, color: theme.primary, fontWeight: '600' }}>See all</Text>
-                </View>
-                {eventsAndJobs.length > 0 ? (
-                  eventsAndJobs.map(ev => (
-                    <View key={ev.id} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: theme.border }}>
-                      <Image source={{ uri: ev.image }} style={{ width: 60, height: 60, borderRadius: 8, marginRight: 12 }} />
-                      <View style={{ flex: 1 }}>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: theme.text, marginBottom: 2 }}>{ev.title}</Text>
-                        <Text style={{ fontSize: 12, color: theme.textSecondary, marginBottom: 6 }}>{ev.subtitle}</Text>
-                        <TouchableOpacity style={{ backgroundColor: theme.background, alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 }}>
-                          <Text style={{ fontSize: 11, fontWeight: '600', color: theme.primary }}>{ev.btnText}</Text>
-                        </TouchableOpacity>
-                      </View>
-                    </View>
-                  ))
-                ) : (
-                  <Text style={{ fontSize: 13, color: theme.textMuted, textAlign: 'center', paddingVertical: 12 }}>No current opportunities.</Text>
-                )}
+                <TouchableOpacity style={styles.govActionBtn} onPress={() => navigation.navigate('AdminPanel')}>
+                  <Ionicons name="shield-checkmark-outline" size={18} color="#CAA025" style={{ marginRight: 10 }} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.text }}>Verification Queue</Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>Review pending alumni registrations</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={16} color={theme.textMuted} />
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.govActionBtn, { marginTop: 10 }]} onPress={() => navigation.navigate('ResumeBook')}>
+                  <Ionicons name="document-text-outline" size={18} color={isDarkMode ? '#60A5FA' : '#0F2C59'} style={{ marginRight: 10 }} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.text }}>Alumni Resume Book</Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>Browse & share verified talent profiles</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={16} color={theme.textMuted} />
+                </TouchableOpacity>
               </View>
             </View>
           </View>
         ) : (
-          // MOBILE LAYOUT (Current)
+          // MOBILE LAYOUT matching Alumni Dashboard
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-            {/* Mobile Create Post Widget */}
-            <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 12, marginHorizontal: 16, marginTop: 12, marginBottom: 8, elevation: 1, borderWidth: 1, borderColor: theme.border, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center' }}>
-                <Text style={{ fontSize: 13, fontWeight: '700', color: theme.card }}>{userInitials}</Text>
+            <View style={{ paddingHorizontal: 14, paddingTop: 12 }}>
+              <View style={[styles.searchBar, { marginRight: 0, marginBottom: 12, height: 42 }]}>
+                <Ionicons name="search-outline" size={18} color="#64748B" style={{ marginRight: 8 }} />
+                <TextInput
+                  style={styles.searchInput}
+                  placeholder="Search posts or updates..."
+                  placeholderTextColor="#94A3B8"
+                  value={searchText}
+                  onChangeText={setSearchText}
+                />
               </View>
+              {renderAdminHeroBanner()}
+            </View>
+
+            {/* Mobile Create Post Widget */}
+            <View style={[styles.composerCard, { marginHorizontal: 14, marginBottom: 12 }]}>
+              <UserAvatar url={userAvatarUrl} name={userName} size={36} ring ringColor="#CAA025" />
               <TouchableOpacity 
-                style={{ flex: 1, backgroundColor: theme.inputBackground, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8, borderWidth: 1, borderColor: theme.border }}
+                style={styles.composerInputTrigger}
                 onPress={() => openModal('post', null)}
               >
-                <Text style={{ color: theme.textMuted, fontSize: 13 }}>Start a post or update...</Text>
+                <Text style={{ color: theme.textMuted, fontSize: 13 }}>Start an announcement or post...</Text>
               </TouchableOpacity>
               <TouchableOpacity 
-                style={{ padding: 6, backgroundColor: theme.background, borderRadius: 16 }}
+                style={styles.composerMediaBtn}
                 onPress={() => openModal('post', null)}
               >
-                <Ionicons name="image-outline" size={18} color={theme.primary} />
+                <Ionicons name="image-outline" size={18} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
               </TouchableOpacity>
             </View>
 
-            {posts.length > 0 ? (
-              posts.map(post => renderPostCard(post))
-            ) : (
-              <View style={{ backgroundColor: theme.card, borderRadius: 12, padding: 24, alignItems: 'center', justifyContent: 'center', margin: 16, borderWidth: 1, borderColor: theme.border }}>
-                <Ionicons name="newspaper-outline" size={40} color={theme.textMuted} />
-                <Text style={{ fontSize: 15, fontWeight: '700', color: theme.text, marginTop: 10 }}>No Posts Yet</Text>
-                <Text style={{ fontSize: 12, color: theme.textSecondary, textAlign: 'center', marginTop: 4 }}>Posts from {userInstitution} will appear here.</Text>
-              </View>
-            )}
+            <View style={{ paddingHorizontal: 14 }}>
+              {filteredPosts.length > 0 ? (
+                filteredPosts.map(post => renderPostCard(post))
+              ) : (
+                <View style={styles.emptyFeedCard}>
+                  <Ionicons name="newspaper-outline" size={40} color="#CAA025" />
+                  <Text style={{ fontSize: 15, fontWeight: '800', color: theme.text, marginTop: 10 }}>No Posts Yet</Text>
+                  <Text style={{ fontSize: 12, color: theme.textSecondary, textAlign: 'center', marginTop: 4 }}>Posts from {userInstitution} will appear here.</Text>
+                </View>
+              )}
+            </View>
             {suggestions.length > 0 && (
               <View style={styles.sectionContainer}>
                 <View style={styles.sectionHeader}>
@@ -651,8 +694,8 @@ const AdminHomeScreen = ({ navigation }) => {
             
             <ScrollView style={{ padding: 16 }} showsVerticalScrollIndicator={false}>
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center', marginRight: 12 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '700', color: theme.card }}>{userInitials}</Text>
+                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#0F2C59', justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1.5, borderColor: '#CAA025' }}>
+                  <Text style={{ fontSize: 16, fontWeight: '700', color: '#FFFFFF' }}>{userInitials}</Text>
                 </View>
                 <View>
                   <Text style={{ fontSize: 16, fontWeight: '700', color: theme.text }}>{userName}</Text>
@@ -695,25 +738,27 @@ const AdminHomeScreen = ({ navigation }) => {
 
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 }}>
                 <TouchableOpacity
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: theme.border }}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, backgroundColor: isDarkMode ? '#131D38' : '#F1F5F9', borderWidth: 1, borderColor: theme.border }}
                   onPress={handlePickImage}
                 >
-                  <Ionicons name="image-outline" size={20} color={theme.primary} />
+                  <Ionicons name="image-outline" size={20} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
                   <Text style={{ color: theme.text, fontWeight: '600', fontSize: 14 }}>Add Photo</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity
                   style={{
-                    backgroundColor: theme.primary,
+                    backgroundColor: '#0F2C59',
                     paddingHorizontal: 24,
                     paddingVertical: 10,
                     borderRadius: 24,
+                    borderWidth: 1,
+                    borderColor: 'rgba(202, 160, 37, 0.45)',
                     opacity: (!newPostContent.trim() && !newPostImage) || isPosting ? 0.6 : 1
                   }}
                   disabled={(!newPostContent.trim() && !newPostImage) || isPosting}
                   onPress={handleCreatePost}
                 >
-                  <Text style={{ color: theme.card, fontWeight: '700', fontSize: 15 }}>
+                  <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 15 }}>
                     {isPosting ? 'Publishing...' : 'Publish Post'}
                   </Text>
                 </TouchableOpacity>
@@ -727,51 +772,250 @@ const AdminHomeScreen = ({ navigation }) => {
   );
 };
 
-const getStyles = (theme) => StyleSheet.create({
+const getStyles = (theme, isDarkMode) => StyleSheet.create({
   /* ── Container ──────────────────────────────────────── */
   container: {
     flex: 1,
     backgroundColor: theme.background,
   },
   scrollContent: {
-    paddingBottom: 20,
+    paddingBottom: 28,
   },
 
-  /* ── Header ─────────────────────────────────────────── */
-  header: {
+  /* ── Executive Hero Banner (matches Alumni Dashboard) ── */
+  heroBannerCard: {
+    backgroundColor: '#0A192F',
+    borderRadius: 18,
+    overflow: 'hidden',
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(202, 160, 37, 0.4)',
+    shadowColor: '#0A192F',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.22,
+    shadowRadius: 14,
+    elevation: 6,
+  },
+  heroBannerGoldTopLine: {
+    height: 4,
+    backgroundColor: '#CAA025',
+    width: '100%',
+  },
+  heroBannerBody: {
+    padding: 20,
+    backgroundColor: '#0F2C59',
+  },
+  heroBannerBadgePill: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    backgroundColor: theme.card,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    alignSelf: 'flex-start',
+    backgroundColor: 'rgba(202, 160, 37, 0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(202, 160, 37, 0.45)',
+    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    marginBottom: 10,
   },
-  headerAvatar: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: theme.primary,
+  heroBannerBadgeText: {
+    color: '#CAA025',
+    fontSize: 10.5,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+  },
+  heroInstitutionName: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: -0.3,
+    marginBottom: 6,
+  },
+  heroSpecialtyText: {
+    color: '#CBD5E1',
+    fontSize: 13,
+    lineHeight: 19,
+    marginBottom: 16,
+  },
+  heroBannerActionsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  heroBannerPrimaryBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#CAA025',
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 10,
+  },
+  heroBannerPrimaryBtnText: {
+    color: '#0A192F',
+    fontWeight: '800',
+    fontSize: 12.5,
+  },
+  heroBannerSecondaryBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(10, 25, 47, 0.6)',
+    borderWidth: 1,
+    borderColor: 'rgba(202, 160, 37, 0.45)',
+    paddingHorizontal: 13,
+    paddingVertical: 9,
+    borderRadius: 10,
+  },
+  heroBannerSecondaryBtnText: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+    fontSize: 12.5,
+  },
+
+  /* ── Side Profile, Composer & Governance Cards ──────── */
+  adminSideCard: {
+    backgroundColor: theme.card,
+    borderRadius: 16,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: theme.cardBorder || 'rgba(202, 160, 37, 0.25)',
+    marginBottom: 20,
+    shadowColor: '#0A192F',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  adminSideCardTopStrip: {
+    height: 4,
+    backgroundColor: '#CAA025',
+    width: '100%',
+  },
+  adminRoleBadge: {
+    marginTop: 6,
+    backgroundColor: isDarkMode ? 'rgba(202, 160, 37, 0.16)' : '#FAF5EB',
+    borderWidth: 1,
+    borderColor: 'rgba(202, 160, 37, 0.4)',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  adminRoleBadgeText: {
+    fontSize: 10.5,
+    fontWeight: '800',
+    color: isDarkMode ? '#FDE68A' : '#CAA025',
+    letterSpacing: 0.5,
+  },
+  sideQuickLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 4,
+  },
+  sideQuickIconPod: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    backgroundColor: isDarkMode ? '#131D38' : '#EFF6FF',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 10,
   },
-  headerAvatarText: {
-    color: theme.card,
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  searchBar: {
-    flex: 1,
+  composerCard: {
+    backgroundColor: theme.card,
+    borderRadius: 16,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: theme.cardBorder || 'rgba(202, 160, 37, 0.25)',
+    marginBottom: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: theme.inputBackground,
+    gap: 12,
+    shadowColor: '#0A192F',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  composerInputTrigger: {
+    flex: 1,
+    backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC',
     borderRadius: 24,
-    paddingHorizontal: 14,
-    height: 38,
-    marginRight: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 11,
     borderWidth: 1,
     borderColor: theme.border,
+  },
+  composerMediaBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: isDarkMode ? '#131D38' : '#EFF6FF',
+    borderWidth: 1,
+    borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.3)' : '#CBD5E1',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emptyFeedCard: {
+    backgroundColor: theme.card,
+    borderRadius: 16,
+    padding: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: theme.cardBorder || 'rgba(202, 160, 37, 0.25)',
+  },
+  widgetCard: {
+    backgroundColor: theme.card,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: theme.cardBorder || 'rgba(202, 160, 37, 0.25)',
+    shadowColor: '#0A192F',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  govActionBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 12,
+    backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC',
+    borderWidth: 1,
+    borderColor: theme.border,
+  },
+  categoryBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: isDarkMode ? 'rgba(202, 160, 37, 0.16)' : '#FAF5EB',
+    borderWidth: 1,
+    borderColor: 'rgba(202, 160, 37, 0.35)',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  categoryBadgeText: {
+    fontSize: 9.5,
+    fontWeight: '800',
+    color: isDarkMode ? '#FDE68A' : '#CAA025',
+    letterSpacing: 0.4,
+  },
+
+  /* ── Search Bar ─────────────────────────────────────── */
+  searchBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: theme.card,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    height: 42,
+    borderWidth: 1,
+    borderColor: theme.cardBorder || theme.border,
+    shadowColor: '#0A192F',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 5,
+    elevation: 1,
   },
   searchInput: {
     flex: 1,
@@ -779,36 +1023,20 @@ const getStyles = (theme) => StyleSheet.create({
     color: theme.text,
     paddingVertical: 0,
   },
-  headerIcons: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  headerIconBtn: {
-    position: 'relative',
-    width: 36,
-    height: 36,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  dot: {
-    position: 'absolute',
-    top: 5,
-    right: 5,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: theme.danger,
-    borderWidth: 1.5,
-    borderColor: theme.card,
-  },
 
-  /* ── Post Card ──────────────────────────────────────── */
+  /* ── Post Card (matches Alumni Dashboard) ───────────── */
   postCard: {
     backgroundColor: theme.card,
-    marginBottom: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.border,
+    marginBottom: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: theme.cardBorder || 'rgba(202, 160, 37, 0.25)',
+    overflow: 'hidden',
+    shadowColor: '#0A192F',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 2,
   },
   postHeader: {
     flexDirection: 'row',
@@ -820,20 +1048,22 @@ const getStyles = (theme) => StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: theme.primary,
+    backgroundColor: '#0F2C59',
+    borderWidth: 1.5,
+    borderColor: '#CAA025',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
-    shadowColor: theme.primary,
+    shadowColor: '#0A192F',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15,
     shadowRadius: 4,
     elevation: 3,
   },
   avatarText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '800',
   },
   postUserInfo: {
     flex: 1,
@@ -962,7 +1192,7 @@ const getStyles = (theme) => StyleSheet.create({
     marginBottom: 10,
   },
   suggestionAvatarText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -983,7 +1213,7 @@ const getStyles = (theme) => StyleSheet.create({
     backgroundColor: theme.border,
   },
   suggestionFollowText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1037,7 +1267,7 @@ const getStyles = (theme) => StyleSheet.create({
     alignSelf: 'flex-start',
   },
   eventRowBtnText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 9.5,
     fontWeight: '700',
   },

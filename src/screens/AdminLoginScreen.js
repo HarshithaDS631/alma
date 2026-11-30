@@ -192,7 +192,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     marginBottom: 16,
   },
   adminBadgeText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '700',
     marginLeft: 6,
@@ -266,7 +266,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     alignItems: 'center',
   },
   primaryButtonText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -288,16 +288,16 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   },
   credentialsBox: {
     marginTop: 16,
-    backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED',
+    backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB',
     borderRadius: 12,
     padding: 14,
     borderWidth: 1,
-    borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1',
+    borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85',
   },
   credentialsTitle: {
     fontSize: 13,
     fontWeight: '800',
-    color: isDarkMode ? '#D4A373' : '#B88758',
+    color: isDarkMode ? '#CAA025' : '#CAA025',
     marginBottom: 10,
     letterSpacing: 0.3,
   },
@@ -307,7 +307,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   credentialLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: isDarkMode ? '#D4A373' : '#B88758',
+    color: isDarkMode ? '#CAA025' : '#CAA025',
   },
   credentialValue: {
     fontSize: 11,

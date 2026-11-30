@@ -223,7 +223,7 @@ const getStyles = (theme) => StyleSheet.create({
     borderColor: theme.border,
   },
   connectBtnText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '700',
   },

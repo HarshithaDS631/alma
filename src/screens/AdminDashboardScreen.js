@@ -121,21 +121,21 @@ const AdminDashboardScreen = ({ navigation }) => {
               <View style={styles.statsGrid}>
                 <View style={[styles.statCard, { width: width > 768 ? '31%' : '48%' }]}>
                   <View style={styles.statTopRow}>
-                    <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4' }]}><Ionicons name="newspaper-outline" size={20} color={theme.primary} /></View>
+                    <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF' }]}><Ionicons name="newspaper-outline" size={20} color={theme.primary} /></View>
                   </View>
                   <Text style={styles.statValue}>{actualStats.posts}</Text>
                   <Text style={styles.statLabel}>Total Posts</Text>
                 </View>
                 <View style={[styles.statCard, { width: width > 768 ? '31%' : '48%' }]}>
                   <View style={styles.statTopRow}>
-                    <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED' }]}><Ionicons name="calendar-outline" size={20} color={isDarkMode ? '#D4A373' : '#B88758'} /></View>
+                    <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB' }]}><Ionicons name="calendar-outline" size={20} color={isDarkMode ? '#CAA025' : '#CAA025'} /></View>
                   </View>
                   <Text style={styles.statValue}>{actualStats.events}</Text>
                   <Text style={styles.statLabel}>Total Events</Text>
                 </View>
                 <View style={[styles.statCard, { width: width > 768 ? '31%' : '48%' }]}>
                   <View style={styles.statTopRow}>
-                    <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4' }]}><Ionicons name="people-outline" size={20} color={theme.primary} /></View>
+                    <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF' }]}><Ionicons name="people-outline" size={20} color={theme.primary} /></View>
                   </View>
                   <Text style={styles.statValue}>{pendingApprovals}</Text>
                   <Text style={styles.statLabel}>Pending Approvals</Text>
@@ -161,8 +161,8 @@ const AdminDashboardScreen = ({ navigation }) => {
 
             <TouchableOpacity style={styles.actionCard} onPress={() => handleQuickAction('Block/Unblock Users')}>
               <View style={styles.actionInfo}>
-                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED' }]}>
-                  <Ionicons name="shield-half-outline" size={22} color={isDarkMode ? '#D4A373' : '#C89565'} />
+                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB' }]}>
+                  <Ionicons name="shield-half-outline" size={22} color={isDarkMode ? '#CAA025' : '#CAA025'} />
                 </View>
                 <View>
                   <Text style={styles.actionTitle}>Block/Unblock Users</Text>
@@ -177,7 +177,7 @@ const AdminDashboardScreen = ({ navigation }) => {
 
             <TouchableOpacity style={styles.actionCard} onPress={() => handleQuickAction('User Approvals')}>
               <View style={styles.actionInfo}>
-                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4' }]}>
+                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF' }]}>
                   <Ionicons name="people" size={22} color={theme.primary} />
                 </View>
                 <View>
@@ -197,8 +197,8 @@ const AdminDashboardScreen = ({ navigation }) => {
 
             <TouchableOpacity style={styles.actionCard} onPress={() => handleQuickAction('Manage Events')}>
               <View style={styles.actionInfo}>
-                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED' }]}>
-                  <Ionicons name="calendar" size={22} color={isDarkMode ? '#D4A373' : '#C89565'} />
+                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB' }]}>
+                  <Ionicons name="calendar" size={22} color={isDarkMode ? '#CAA025' : '#CAA025'} />
                 </View>
                 <View>
                   <Text style={styles.actionTitle}>Manage Events</Text>
@@ -210,7 +210,7 @@ const AdminDashboardScreen = ({ navigation }) => {
 
             <TouchableOpacity style={styles.actionCard} onPress={() => handleQuickAction('Manage Jobs')}>
               <View style={styles.actionInfo}>
-                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4' }]}>
+                <View style={[styles.actionIcon, { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF' }]}>
                   <Ionicons name="briefcase" size={22} color={theme.primary} />
                 </View>
                 <View>
@@ -231,7 +231,7 @@ const AdminDashboardScreen = ({ navigation }) => {
               <Text style={{ fontSize: 16, fontWeight: '800', color: theme.text, marginBottom: 16 }}>Platform Stats</Text>
               
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', marginRight: 12 }]}>
+                <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', marginRight: 12 }]}>
                   <Ionicons name="newspaper-outline" size={20} color={theme.primary} />
                 </View>
                 <View>
@@ -241,8 +241,8 @@ const AdminDashboardScreen = ({ navigation }) => {
               </View>
 
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#241B15' : '#FAF4ED', marginRight: 12 }]}>
-                  <Ionicons name="calendar-outline" size={20} color={isDarkMode ? '#D4A373' : '#B88758'} />
+                <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#1A150A' : '#FAF5EB', marginRight: 12 }]}>
+                  <Ionicons name="calendar-outline" size={20} color={isDarkMode ? '#CAA025' : '#CAA025'} />
                 </View>
                 <View>
                   <Text style={{ fontSize: 18, fontWeight: '700', color: theme.text }}>{actualStats.events}</Text>
@@ -251,7 +251,7 @@ const AdminDashboardScreen = ({ navigation }) => {
               </View>
 
               <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
-                <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#14251B' : '#F0FDF4', marginRight: 12 }]}>
+                <View style={[styles.iconBox, { backgroundColor: isDarkMode ? '#0E1F3D' : '#EFF6FF', marginRight: 12 }]}>
                   <Ionicons name="people-outline" size={20} color={theme.primary} />
                 </View>
                 <View>
@@ -309,9 +309,9 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: isDarkMode ? '#1C251F' : '#FAF4ED',
+    backgroundColor: isDarkMode ? '#131D38' : '#FAF5EB',
     borderWidth: 1,
-    borderColor: isDarkMode ? 'rgba(212, 163, 115, 0.35)' : '#E8D4C1',
+    borderColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E6CA85',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -408,7 +408,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
   barBackground: {
     height: 80,
     width: 14,
-    backgroundColor: isDarkMode ? '#1C251F' : '#F1EFEA',
+    backgroundColor: isDarkMode ? '#131D38' : '#F1F5F9',
     borderRadius: 7,
     justifyContent: 'flex-end',
     overflow: 'hidden',
@@ -470,7 +470,7 @@ const getStyles = (theme, isDarkMode) => StyleSheet.create({
     borderRadius: 10,
   },
   countBadgeText: {
-    color: theme.card,
+    color: '#FFFFFF',
     fontSize: 11,
     fontWeight: '800',
   },

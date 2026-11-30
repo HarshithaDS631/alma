@@ -316,7 +316,7 @@ export default function AdminMetricsScreen({ navigation, isEmbedded = false }) {
             />
             <MetricCard 
               icon="time" 
-              color={theme.secondary || '#C89565'} 
+              color={theme.secondary || '#CAA025'} 
               value={(metrics.pendingApprovals ?? 0).toString()} 
               label="Pending Approvals" 
             />
@@ -328,7 +328,7 @@ export default function AdminMetricsScreen({ navigation, isEmbedded = false }) {
             />
             <MetricCard 
               icon="calendar" 
-              color={theme.sand || '#D4A373'} 
+              color={theme.sand || '#CAA025'} 
               value={(metrics.upcomingEvents ?? 0).toString()} 
               label="Campus Events" 
             />

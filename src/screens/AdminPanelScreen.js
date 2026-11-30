@@ -41,20 +41,20 @@ const INITIAL_IMPORT_LOGS = [];
 const INITIAL_ACTIVITIES = [];
 
 const panelItems = [
-  { id: '1', title: 'Dashboard Overview', icon: 'pie-chart-outline', color: '#DCFCE7', iconColor: '#0A192F', moduleName: 'dashboard_overview', desc: 'Real-time metrics for alumni network members, active posts, and pending approvals' },
-  { id: '2', title: 'Membership Requests', icon: 'checkbox-outline', color: '#DCFCE7', iconColor: '#0F2C59', moduleName: 'membership_request', desc: 'Verify & approve pending alumni, student & faculty signups' },
-  { id: '3', title: 'Database Manager', icon: 'people-outline', color: '#F0FDF4', iconColor: '#16A34A', moduleName: 'master_list', desc: 'Search & filter registered alumni directory by department and batch' },
+  { id: '1', title: 'Dashboard Overview', icon: 'pie-chart-outline', color: '#E0E7FF', iconColor: '#0A192F', moduleName: 'dashboard_overview', desc: 'Real-time metrics for alumni network members, active posts, and pending approvals' },
+  { id: '2', title: 'Membership Requests', icon: 'checkbox-outline', color: '#E0E7FF', iconColor: '#0F2C59', moduleName: 'membership_request', desc: 'Verify & approve pending alumni, student & faculty signups' },
+  { id: '3', title: 'Database Manager', icon: 'people-outline', color: '#EFF6FF', iconColor: '#16A34A', moduleName: 'master_list', desc: 'Search & filter registered alumni directory by department and batch' },
   { id: '4', title: 'Talent / Resume Book', icon: 'book-outline', color: '#FAF5FF', iconColor: '#9333EA', moduleName: 'resume_book', desc: 'Browse verified alumni resumes, domain skills & recruiter dispatch' },
-  { id: '5', title: 'Placement Tool', icon: 'briefcase-outline', color: '#DCFCE7', iconColor: '#0F2C59', moduleName: 'placement_tool', desc: 'Explore employer network and placement opportunities' },
-  { id: '6', title: 'Bulk Data Import', icon: 'cloud-upload-outline', color: '#DCFCE7', iconColor: '#0F2C59', moduleName: 'bulk_import', desc: 'Import student and alumni datasets via CSV with column mapping' },
-  { id: '7', title: 'Mass Mail Broadcast', icon: 'paper-plane-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'mass_mail', desc: 'Targeted broadcast campaigns by batch, department or region' },
-  { id: '8', title: 'Welcome Mail Automator', icon: 'mail-open-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'welcome_mail', desc: 'Automated welcome email triggers with customizable template tokens' },
-  { id: '9', title: 'Dynamic Email Stats', icon: 'analytics-outline', color: '#DCFCE7', iconColor: '#0F2C59', moduleName: 'email_stats', desc: 'Real-time open & click metrics for invitation and broadcast emails' },
-  { id: '10', title: 'Mentorship Moderation', icon: 'git-pull-request-outline', color: '#DCFCE7', iconColor: '#0F2C59', moduleName: 'mentor_application', desc: 'Approve mentor applications and monitor 1-on-1 mentorship pairings' },
+  { id: '5', title: 'Placement Tool', icon: 'briefcase-outline', color: '#E0E7FF', iconColor: '#0F2C59', moduleName: 'placement_tool', desc: 'Explore employer network and placement opportunities' },
+  { id: '6', title: 'Bulk Data Import', icon: 'cloud-upload-outline', color: '#E0E7FF', iconColor: '#0F2C59', moduleName: 'bulk_import', desc: 'Import student and alumni datasets via CSV with column mapping' },
+  { id: '7', title: 'Mass Mail Broadcast', icon: 'paper-plane-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'mass_mail', desc: 'Targeted broadcast campaigns by batch, department or region' },
+  { id: '8', title: 'Welcome Mail Automator', icon: 'mail-open-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'welcome_mail', desc: 'Automated welcome email triggers with customizable template tokens' },
+  { id: '9', title: 'Dynamic Email Stats', icon: 'analytics-outline', color: '#E0E7FF', iconColor: '#0F2C59', moduleName: 'email_stats', desc: 'Real-time open & click metrics for invitation and broadcast emails' },
+  { id: '10', title: 'Mentorship Moderation', icon: 'git-pull-request-outline', color: '#E0E7FF', iconColor: '#0F2C59', moduleName: 'mentor_application', desc: 'Approve mentor applications and monitor 1-on-1 mentorship pairings' },
   { id: '11', title: 'Spam & Moderation', icon: 'flag-outline', color: '#FFF5F5', iconColor: '#E53E3E', moduleName: 'spam_report', desc: 'Review reported content, flagged accounts, and suspension tools' },
-  { id: '12', title: 'Custom Page Builder', icon: 'document-text-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'page_builder', desc: 'Create custom institutional pages, forms, and event registrations' },
+  { id: '12', title: 'Custom Page Builder', icon: 'document-text-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'page_builder', desc: 'Create custom institutional pages, forms, and event registrations' },
   { id: '13', title: 'Activities & Audit Log', icon: 'time-outline', color: '#F1F5F9', iconColor: '#475569', moduleName: 'admin_activities', desc: 'Track administrative outreach logs across email, phone & platform' },
-  { id: '14', title: 'Data Exports', icon: 'download-outline', color: '#F0FDF4', iconColor: '#0F2C59', moduleName: 'data_exports', desc: 'Export verified directory & placement analytics to CSV' },
+  { id: '14', title: 'Data Exports', icon: 'download-outline', color: '#EFF6FF', iconColor: '#0F2C59', moduleName: 'data_exports', desc: 'Export verified directory & placement analytics to CSV' },
 ];
 
 const AUDIENCE_SEGMENTS = [
@@ -2188,7 +2188,7 @@ const getStyles = (theme) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: theme.card, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' },
   backBtnHeader: { width: 36, height: 36, justifyContent: 'center', alignItems: 'center', marginRight: 10 },
   headerAvatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center', marginRight: 10 },
-  headerAvatarText: { color: theme.card, fontSize: 14, fontWeight: '800' },
+  headerAvatarText: { color: '#FFFFFF', fontSize: 14, fontWeight: '800' },
   headerCenter: { flex: 1 },
   headerTitle: { fontSize: 18, fontWeight: '800', color: theme.primary },
   headerSub: { fontSize: 11, color: theme.textSecondary },
@@ -2198,7 +2198,7 @@ const getStyles = (theme) => StyleSheet.create({
   scrollContent: { padding: 20 },
   
   welcomeCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.card, borderRadius: 16, padding: 18, marginBottom: 16, borderWidth: 1, borderColor: theme.border },
-  welcomeIconCircle: { width: 52, height: 52, borderRadius: 16, backgroundColor: '#F0FDF4', justifyContent: 'center', alignItems: 'center', marginRight: 14, borderWidth: 1, borderColor: '#DCFCE7' },
+  welcomeIconCircle: { width: 52, height: 52, borderRadius: 16, backgroundColor: '#EFF6FF', justifyContent: 'center', alignItems: 'center', marginRight: 14, borderWidth: 1, borderColor: '#E0E7FF' },
   welcomeTitle: { fontSize: 17, fontWeight: '800', color: theme.text },
   welcomeSub: { fontSize: 13, color: theme.textSecondary, marginTop: 2 },
   
@@ -2224,7 +2224,7 @@ const getStyles = (theme) => StyleSheet.create({
   itemCard: { backgroundColor: theme.card, borderRadius: 16, padding: 16, marginBottom: 16, borderWidth: 1, borderColor: theme.border },
   cardHeaderRow: { flexDirection: 'row', alignItems: 'center' },
   avatarIconText: { width: 40, height: 40, borderRadius: 20, backgroundColor: theme.primary, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: theme.card, fontSize: 16, fontWeight: '700' },
+  avatarText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   cardTitle: { fontSize: 15, fontWeight: '700', color: theme.text },
   cardSub: { fontSize: 12, color: theme.textSecondary, marginTop: 2 },
   
@@ -2240,7 +2240,7 @@ const getStyles = (theme) => StyleSheet.create({
   secondaryBtn: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, borderWidth: 1, borderColor: '#CBD5E1', marginRight: 10 },
   secondaryBtnText: { fontSize: 13, fontWeight: '700', color: '#475569' },
   dangerBtn: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, backgroundColor: theme.danger },
-  dangerBtnText: { fontSize: 13, fontWeight: '700', color: theme.card },
+  dangerBtnText: { fontSize: 13, fontWeight: '700', color: '#FFFFFF' },
   
   emptyModuleState: { alignItems: 'center', justifyContent: 'center', paddingVertical: 100 },
   emptyModuleTitle: { fontSize: 16, fontWeight: '700', color: '#475569', marginTop: 14 },
@@ -2254,10 +2254,10 @@ const getStyles = (theme) => StyleSheet.create({
   textArea: { minHeight: 120, textAlignVertical: 'top' },
   
   formButtonRow: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
-  secondaryActionBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: 10, borderWidth: 1.5, borderColor: '#CBD5E1', backgroundColor: '#F0FDF4' },
+  secondaryActionBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: 10, borderWidth: 1.5, borderColor: '#CBD5E1', backgroundColor: '#EFF6FF' },
   secondaryActionBtnText: { fontSize: 13.5, fontWeight: '700', color: '#0F2C59' },
 
-  audienceCounterBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#ECFDF5', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, borderWidth: 1, borderColor: '#CBD5E1' },
+  audienceCounterBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EFF6FF', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, borderWidth: 1, borderColor: '#CBD5E1' },
   audienceCounterText: { fontSize: 11.5, fontWeight: '700', color: '#0A192F' },
 
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, marginBottom: 16, borderTopWidth: 1, borderTopColor: '#F1F5F9' },
@@ -2268,14 +2268,14 @@ const getStyles = (theme) => StyleSheet.create({
   toggleCircleActive: { alignSelf: 'flex-end' },
   
   primaryBtn: { backgroundColor: theme.primary, borderRadius: 10, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
-  primaryBtnText: { color: theme.card, fontSize: 14, fontWeight: '700' },
+  primaryBtnText: { color: '#FFFFFF', fontSize: 14, fontWeight: '700' },
 
   // Dynamic Token Chips Styling
   tokenChipsContainer: { backgroundColor: theme.background, borderRadius: 12, padding: 12, marginBottom: 14, borderWidth: 1, borderColor: theme.border },
   tokenSectionTitle: { fontSize: 12, fontWeight: '700', color: theme.primary },
   tokenHintText: { fontSize: 11, color: theme.textSecondary },
   tokenScrollContent: { flexDirection: 'row', gap: 8, paddingVertical: 2 },
-  tokenChipBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#ECFDF5', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
+  tokenChipBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#EFF6FF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
   tokenChipPlus: { width: 16, height: 16, borderRadius: 8, backgroundColor: '#FAF5EB', alignItems: 'center', justifyContent: 'center', marginRight: 5 },
   tokenChipText: { fontSize: 12, fontWeight: '800', color: '#0A192F' },
   tokenChipLabel: { fontSize: 10.5, fontWeight: '600', color: '#0A192F', marginLeft: 4, opacity: 0.8 },
@@ -2334,7 +2334,7 @@ const getStyles = (theme) => StyleSheet.create({
   
   desktopSubjectRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 },
   desktopSubjectTitle: { fontSize: 17, fontWeight: '800', color: theme.text, flex: 1, marginRight: 10 },
-  desktopSecureBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#ECFDF5', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: '#CBD5E1' },
+  desktopSecureBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#EFF6FF', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1, borderColor: '#CBD5E1' },
   desktopSecureBadgeText: { fontSize: 10.5, fontWeight: '700', color: '#0A192F' },
   
   desktopMetaGrid: { paddingHorizontal: 16, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: theme.border },
@@ -2342,8 +2342,8 @@ const getStyles = (theme) => StyleSheet.create({
   desktopMetaValue: { fontSize: 12, color: theme.text, fontWeight: '500' },
   
   desktopBodyCanvas: { padding: 20 },
-  desktopInstBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#F0FDF4', padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#DCFCE7', marginBottom: 18 },
-  desktopInstIcon: { width: 38, height: 38, borderRadius: 10, backgroundColor: '#DCFCE7', alignItems: 'center', justifyContent: 'center' },
+  desktopInstBanner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#EFF6FF', padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#E0E7FF', marginBottom: 18 },
+  desktopInstIcon: { width: 38, height: 38, borderRadius: 10, backgroundColor: '#E0E7FF', alignItems: 'center', justifyContent: 'center' },
   desktopInstTitle: { fontSize: 14, fontWeight: '800', color: '#0A192F' },
   desktopInstSubtitle: { fontSize: 11, color: '#0A192F', fontWeight: '500' },
   desktopBodyContent: { fontSize: 14, color: '#334155', lineHeight: 23 },
@@ -2355,7 +2355,7 @@ const getStyles = (theme) => StyleSheet.create({
   desktopEmailSignature: { borderTopWidth: 1, borderTopColor: theme.border, paddingTop: 16, marginTop: 18 },
   
   previewActionRow: { marginTop: 14, alignItems: 'flex-end' },
-  sendTestBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#ECFDF5', borderWidth: 1.5, borderColor: '#CBD5E1', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 8 },
+  sendTestBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#EFF6FF', borderWidth: 1.5, borderColor: '#CBD5E1', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 8 },
   sendTestBtnText: { fontSize: 12, fontWeight: '700', color: '#0A192F' },
 
   previewContainer: { padding: 16 },
@@ -2378,15 +2378,15 @@ const getStyles = (theme) => StyleSheet.create({
   matchCount: { fontSize: 14, fontWeight: '700', color: theme.primary, paddingHorizontal: 16, marginBottom: 12 },
   
   alumniRowCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.card, padding: 14, borderRadius: 12, marginBottom: 10, borderWidth: 1, borderColor: theme.border },
-  rowAvatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#F0FDF4', alignItems: 'center', justifyContent: 'center' },
+  rowAvatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#EFF6FF', alignItems: 'center', justifyContent: 'center' },
   alumniRowName: { fontSize: 14.5, fontWeight: '700', color: theme.text },
   alumniRowDegree: { fontSize: 11, color: theme.textMuted, fontWeight: '500' },
   alumniRowTitle: { fontSize: 12.5, color: '#475569', marginTop: 2, fontWeight: '500' },
   alumniRowLocation: { fontSize: 12, color: theme.textMuted, marginTop: 2, fontWeight: '500' },
   
-  connectBtn: { backgroundColor: '#00A896', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6 },
+  connectBtn: { backgroundColor: '#1E3A8A', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 6 },
   connectBtnActive: { backgroundColor: '#F1F5F9' },
-  connectBtnText: { color: theme.card, fontSize: 12, fontWeight: '700' },
+  connectBtnText: { color: '#FFFFFF', fontSize: 12, fontWeight: '700' },
   connectBtnActiveText: { color: theme.primary },
 
   // Membership Request Meta
@@ -2395,7 +2395,7 @@ const getStyles = (theme) => StyleSheet.create({
   metaBoxVal: { color: theme.text, fontWeight: '700' },
   metaBoxValText: { fontSize: 13.5, color: '#1E293B', marginTop: 4, fontWeight: '500' },
   primaryBtnShort: { backgroundColor: theme.primary, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 18, justifyContent: 'center' },
-  primaryBtnShortText: { color: theme.card, fontSize: 13, fontWeight: '700' },
+  primaryBtnShortText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
 
   // Placements Styling
   placementHeaderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingRight: 16 },
@@ -2403,7 +2403,7 @@ const getStyles = (theme) => StyleSheet.create({
   
   placementRowCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.card, padding: 14, borderRadius: 12, marginBottom: 10, borderWidth: 1, borderColor: theme.border },
   placementRank: { fontSize: 14, fontWeight: '700', color: theme.textSecondary, width: 20 },
-  companyIconBox: { width: 36, height: 36, borderRadius: 8, backgroundColor: '#F0FDF4', alignItems: 'center', justifyContent: 'center' },
+  companyIconBox: { width: 36, height: 36, borderRadius: 8, backgroundColor: '#EFF6FF', alignItems: 'center', justifyContent: 'center' },
   placementCompName: { fontSize: 14.5, fontWeight: '700', color: theme.text },
   placementCompInd: { fontSize: 12, color: theme.textSecondary, marginTop: 2, fontWeight: '500' },
   
@@ -2418,25 +2418,25 @@ const getStyles = (theme) => StyleSheet.create({
   modalSecondaryBtn: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: 8, borderWidth: 1, borderColor: '#CBD5E1', marginRight: 8 },
   modalSecondaryBtnText: { fontSize: 13, fontWeight: '700', color: '#475569' },
   modalPrimaryBtn: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: 8, backgroundColor: theme.primary },
-  modalPrimaryBtnText: { fontSize: 13, fontWeight: '700', color: theme.card },
+  modalPrimaryBtnText: { fontSize: 13, fontWeight: '700', color: '#FFFFFF' },
 
   // Email Stats Styling
   statsTabs: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: '#CBD5E1', backgroundColor: theme.card, marginBottom: 16 },
   statsTabBtn: { flex: 1, alignItems: 'center', paddingVertical: 14, borderBottomWidth: 2, borderBottomColor: 'transparent' },
-  statsTabBtnActive: { borderBottomColor: '#00A896' },
+  statsTabBtnActive: { borderBottomColor: '#1E3A8A' },
   statsTabText: { fontSize: 13.5, fontWeight: '600', color: theme.textMuted },
-  statsTabTextActive: { color: '#00A896', fontWeight: '700' },
+  statsTabTextActive: { color: '#1E3A8A', fontWeight: '700' },
   
   dateSelectorRow: { flexDirection: 'row', paddingHorizontal: 16, marginBottom: 16, alignItems: 'center' },
   dateInput: { flex: 1, borderWidth: 1, borderColor: theme.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, fontSize: 13, color: theme.text, backgroundColor: theme.card, marginRight: 8 },
   
-  applyStatsBtn: { backgroundColor: '#00A896', borderRadius: 8, paddingHorizontal: 16, paddingVertical: 10 },
-  applyStatsBtnText: { color: theme.card, fontSize: 13, fontWeight: '700' },
+  applyStatsBtn: { backgroundColor: '#1E3A8A', borderRadius: 8, paddingHorizontal: 16, paddingVertical: 10 },
+  applyStatsBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: '700' },
   
   tableCard: { backgroundColor: theme.card, marginHorizontal: 16, borderRadius: 12, borderWidth: 1, borderColor: theme.border, overflow: 'hidden', marginBottom: 20 },
   tableHeaderRow: { flexDirection: 'row', backgroundColor: '#475569', paddingVertical: 12 },
   tableCol: { flex: 1, alignItems: 'center' },
-  tableHeaderTitle: { fontSize: 13, color: theme.card, fontWeight: '700' },
+  tableHeaderTitle: { fontSize: 13, color: '#FFFFFF', fontWeight: '700' },
   tableDataRow: { flexDirection: 'row', paddingVertical: 16 },
   tableDataVal: { fontSize: 16, fontWeight: '800', color: theme.primary },
   
@@ -2449,8 +2449,8 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Mentor Badges
   badgeRole: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-  badgeMentor: { backgroundColor: '#DCFCE7' },
-  badgeMentee: { backgroundColor: '#F0FDF4' },
+  badgeMentor: { backgroundColor: '#E0E7FF' },
+  badgeMentee: { backgroundColor: '#EFF6FF' },
   badgeRoleText: { fontSize: 11, fontWeight: '700' },
   badgeMentorText: { color: theme.success },
   badgeMenteeText: { color: '#0F2C59' },
@@ -2461,7 +2461,7 @@ const getStyles = (theme) => StyleSheet.create({
   activityLeftSidebar: { borderRightWidth: 1, borderRightColor: theme.border, backgroundColor: theme.card, paddingVertical: 8 },
   sidebarSectionTitle: { fontSize: 11, fontWeight: '800', color: theme.textMuted, textTransform: 'uppercase', paddingHorizontal: 8, marginBottom: 8, marginTop: 4 },
   sidebarTab: { paddingVertical: 10, paddingHorizontal: 8, borderRadius: 6, marginHorizontal: 4, marginBottom: 4 },
-  sidebarTabActive: { backgroundColor: '#F0FDF4' },
+  sidebarTabActive: { backgroundColor: '#EFF6FF' },
   sidebarTabText: { fontSize: 12, fontWeight: '600', color: theme.textSecondary },
   sidebarTabTextActive: { color: theme.primary, fontWeight: '700' },
   
@@ -2491,9 +2491,9 @@ const getStyles = (theme) => StyleSheet.create({
   exportItemDesc: { fontSize: 11.5, color: theme.textSecondary, marginTop: 4, lineHeight: 16, fontWeight: '500' },
   exportDownloadBtn: { width: 44, height: 44, borderRadius: 10, backgroundColor: theme.primary, alignItems: 'center', justifyContent: 'center', marginLeft: 16 },
   
-  progressBarWrapper: { marginTop: 16, padding: 12, backgroundColor: '#F0FDF4', borderRadius: 10, borderWidth: 1, borderColor: '#B9E6FE' },
+  progressBarWrapper: { marginTop: 16, padding: 12, backgroundColor: '#EFF6FF', borderRadius: 10, borderWidth: 1, borderColor: '#B9E6FE' },
   progressLabel: { fontSize: 12.5, fontWeight: '700', color: '#0F2C59', marginBottom: 6 },
-  progressBarTrack: { height: 8, backgroundColor: '#DCFCE7', borderRadius: 4, overflow: 'hidden' },
+  progressBarTrack: { height: 8, backgroundColor: '#E0E7FF', borderRadius: 4, overflow: 'hidden' },
   progressBarFill: { height: 8, backgroundColor: '#0F2C59' },
 
   // Dropdown Modals Layout
@@ -2507,13 +2507,13 @@ const getStyles = (theme) => StyleSheet.create({
   domainFilterChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 20, backgroundColor: theme.card, borderWidth: 1, borderColor: theme.border, marginRight: 8, height: 34, justifyContent: 'center' },
   domainFilterChipActive: { backgroundColor: theme.primary, borderColor: theme.primary },
   domainFilterText: { fontSize: 12, fontWeight: '600', color: theme.textSecondary },
-  domainFilterTextActive: { color: theme.card, fontWeight: '700' },
+  domainFilterTextActive: { color: '#FFFFFF', fontWeight: '700' },
 
   resumeCardBox: { backgroundColor: theme.card, borderRadius: 14, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: theme.border },
   resumeAvatarCircle: { width: 44, height: 44, borderRadius: 22, backgroundColor: theme.primary, justifyContent: 'center', alignItems: 'center' },
   resumeCandidateName: { fontSize: 15.5, fontWeight: '700', color: theme.text },
   resumeCandidateDept: { fontSize: 12, color: theme.textSecondary, marginTop: 2 },
-  domainTag: { backgroundColor: '#F0FDF4', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, marginRight: 8 },
+  domainTag: { backgroundColor: '#EFF6FF', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, marginRight: 8 },
   domainTagText: { fontSize: 11, fontWeight: '700', color: '#1E40AF' },
   cgpaText: { fontSize: 11.5, color: '#64748B', fontWeight: '600' },
   skillChip: { backgroundColor: '#F1F5F9', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
@@ -2521,12 +2521,12 @@ const getStyles = (theme) => StyleSheet.create({
   resumeOutlineBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: theme.primary },
   resumeOutlineBtnText: { fontSize: 12, fontWeight: '700', color: theme.primary },
   resumeForwardBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, backgroundColor: theme.primary },
-  resumeForwardBtnText: { fontSize: 12, fontWeight: '700', color: theme.card },
+  resumeForwardBtnText: { fontSize: 12, fontWeight: '700', color: '#FFFFFF' },
 
   // Bulk Import Styling
   uploadDropBox: { backgroundColor: theme.card, borderRadius: 16, padding: 24, alignItems: 'center', borderWidth: 1.5, borderColor: '#CBD5E1', borderStyle: 'dashed', marginHorizontal: 16 },
   columnMappingBox: { width: '100%', backgroundColor: '#F8FAFC', padding: 12, borderRadius: 10, marginTop: 14, borderWidth: 1, borderColor: '#E2E8F0' },
-  mappingChip: { backgroundColor: '#F0FDF4', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
+  mappingChip: { backgroundColor: '#EFF6FF', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
   mappingChipText: { fontSize: 10.5, fontWeight: '600', color: '#1E40AF' },
   importActionBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#0F2C59', paddingHorizontal: 20, paddingVertical: 12, borderRadius: 10, marginTop: 18 },
   importActionBtnText: { fontSize: 14, fontWeight: '700', color: '#FFFFFF' },
@@ -2534,6 +2534,6 @@ const getStyles = (theme) => StyleSheet.create({
 
   // Custom Pages Styling
   customPageRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: theme.card, padding: 16, borderRadius: 12, marginBottom: 10, borderWidth: 1, borderColor: theme.border },
-  greenBadge: { backgroundColor: '#DCFCE7', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6 },
+  greenBadge: { backgroundColor: '#E0E7FF', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6 },
   greenBadgeText: { fontSize: 10.5, fontWeight: '700', color: '#0F2C59' },
 });

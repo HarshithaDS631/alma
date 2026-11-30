@@ -193,8 +193,11 @@ function Render3DTabIcon({ name, focused, isDarkMode, theme, isPost, label, isMa
 
 // Custom Drawer Content for Web/Desktop
 function CustomDrawerContent(props) {
-  const { theme, isDarkMode } = useTheme();
+  const { isDarkMode } = useTheme();
   const [currentUser, setCurrentUser] = React.useState(null);
+  const portalLabel = props.portalLabel || 'OFFICIAL PORTAL';
+  const profileRoute = props.profileRoute || 'Profile';
+  const isAdminDrawer = portalLabel.includes('ADMIN');
 
   React.useEffect(() => {
     AsyncStorage.getItem('userInfo').then(str => {
@@ -215,6 +218,11 @@ function CustomDrawerContent(props) {
       }
     }).catch(() => {});
   }, []);
+
+  const fallbackName = isAdminDrawer ? 'RVCE Admin' : 'Alumni Member';
+  const instShort = currentUser?.institution
+    ? currentUser.institution.replace('RV College of Engineering', 'RVCE')
+    : 'RVCE';
 
   return (
     <View style={{ flex: 1, backgroundColor: isDarkMode ? '#070D1E' : '#FFFFFF' }}>
@@ -248,7 +256,7 @@ function CustomDrawerContent(props) {
               RV ALUMNI <Text style={{ color: '#CAA025' }}>•</Text>
             </Text>
             <Text style={{ fontSize: 9.5, fontWeight: '800', color: '#CAA025', letterSpacing: 1.4, marginTop: 2 }}>
-              OFFICIAL PORTAL
+              {portalLabel}
             </Text>
           </View>
         </View>
@@ -262,7 +270,7 @@ function CustomDrawerContent(props) {
       {/* Bottom Profile Widget */}
       <View style={{ padding: 12, borderTopWidth: 1, borderTopColor: isDarkMode ? 'rgba(202, 160, 37, 0.3)' : '#E2E8F0' }}>
         <TouchableOpacity
-          onPress={() => props.navigation.navigate('Profile')}
+          onPress={() => props.navigation.navigate(profileRoute)}
           activeOpacity={0.8}
           style={{
             flexDirection: 'row',
@@ -281,7 +289,7 @@ function CustomDrawerContent(props) {
         >
           <UserAvatar
             url={currentUser?.avatar_url || currentUser?.profilePicture}
-            name={currentUser?.name || 'Harshitha D S'}
+            name={currentUser?.name || fallbackName}
             size={40}
             ring
             ringColor="#CAA025"
@@ -289,10 +297,10 @@ function CustomDrawerContent(props) {
           />
           <View style={{ flex: 1 }}>
             <Text style={{ fontSize: 13.5, fontWeight: '700', color: isDarkMode ? '#FFFFFF' : '#0A192F' }} numberOfLines={1}>
-              {currentUser?.name || 'Harshitha D S'}
+              {currentUser?.name || fallbackName}
             </Text>
             <Text style={{ fontSize: 11, color: isDarkMode ? '#CAA025' : '#B48608', fontWeight: '700', marginTop: 2 }} numberOfLines={1}>
-              {`${currentUser?.role || 'Alumni'} • RVCE '24`}
+              {isAdminDrawer ? `${currentUser?.role || 'Admin'} • ${instShort}` : `${currentUser?.role || 'Alumni'} • RVCE '24`}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={16} color="#CAA025" />
@@ -520,41 +528,57 @@ function AdminTabs() {
   if (showDrawer) {
     return (
       <AdminDrawer.Navigator
+        drawerContent={(props) => <CustomDrawerContent {...props} portalLabel="ADMIN PORTAL" profileRoute="AdminProfile" />}
         screenOptions={({ route }) => ({
           headerShown: false,
           drawerType: 'permanent',
           drawerStyle: {
-            width: 240,
-            borderRightWidth: 1,
-            borderRightColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E2E8F0',
-            backgroundColor: isDarkMode ? '#0A1224' : '#FFFFFF',
-            paddingTop: 20,
-            paddingHorizontal: 12,
+            width: 255,
+            borderRightWidth: 1.5,
+            borderRightColor: isDarkMode ? 'rgba(202, 160, 37, 0.3)' : '#E2E8F0',
+            backgroundColor: isDarkMode ? '#070D1E' : '#FFFFFF',
           },
           drawerItemStyle: {
-            borderRadius: 24,
-            paddingHorizontal: 12,
-            marginVertical: 4,
+            borderRadius: 12,
+            paddingHorizontal: 10,
+            marginVertical: 3,
           },
           drawerActiveBackgroundColor: isDarkMode ? 'rgba(202, 160, 37, 0.2)' : 'rgba(15, 44, 89, 0.08)',
           drawerActiveTintColor: isDarkMode ? '#CAA025' : '#0F2C59',
           drawerInactiveTintColor: isDarkMode ? '#CBD5E1' : '#475569',
-          drawerLabelStyle: { fontSize: 16, fontWeight: '700', marginLeft: -8 },
-          drawerIcon: ({ focused, color, size }) => {
-            if (route.name === 'AdminHome') return <Ionicons name={focused ? 'home' : 'home-outline'} size={22} color={color} />;
-            if (route.name === 'AdminUsers') return <Ionicons name={focused ? 'people' : 'people-outline'} size={22} color={color} />;
-            if (route.name === 'AdminJobs') return <Ionicons name={focused ? 'briefcase' : 'briefcase-outline'} size={22} color={color} />;
-            if (route.name === 'AdminEvents') return <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={22} color={color} />;
-            if (route.name === 'AdminPanel') return <Ionicons name={focused ? 'grid' : 'grid-outline'} size={22} color={color} />;
-            return null;
+          drawerLabelStyle: { fontSize: 14, fontWeight: '700', marginLeft: -4 },
+          drawerIcon: ({ focused, color }) => {
+            const activeColor = isDarkMode ? '#CAA025' : '#0F2C59';
+            let iconComp = null;
+            if (route.name === 'AdminHome') iconComp = <Ionicons name={focused ? 'home' : 'home-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'AdminUsers') iconComp = <Ionicons name={focused ? 'people' : 'people-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'AdminJobs') iconComp = <Ionicons name={focused ? 'briefcase' : 'briefcase-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'AdminEvents') iconComp = <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'AdminPanel') iconComp = <Ionicons name={focused ? 'grid' : 'grid-outline'} size={20} color={focused ? activeColor : color} />;
+            return (
+              <View style={{
+                width: 32,
+                height: 32,
+                borderRadius: 9,
+                backgroundColor: focused ? 'rgba(202, 160, 37, 0.22)' : 'transparent',
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+                {iconComp}
+              </View>
+            );
           }
         })}
       >
-        <AdminDrawer.Screen name="AdminHome" component={AdminHomeScreen} options={{ drawerLabel: 'Home' }} />
-        <AdminDrawer.Screen name="AdminUsers" component={AdminUsersScreen} options={{ drawerLabel: 'Users' }} />
-        <AdminDrawer.Screen name="AdminJobs" component={AdminJobsScreen} options={{ drawerLabel: 'Jobs' }} />
-        <AdminDrawer.Screen name="AdminEvents" component={AdminEventsScreen} options={{ drawerLabel: 'Events' }} />
-        <AdminDrawer.Screen name="AdminPanel" component={AdminPanelScreen} options={{ drawerLabel: 'Panel' }} />
+        <AdminDrawer.Screen name="AdminHome" component={AdminHomeScreen} options={{ drawerLabel: 'Dashboard Feed' }} />
+        <AdminDrawer.Screen name="AdminUsers" component={AdminUsersScreen} options={{ drawerLabel: 'Users & Approvals' }} />
+        <AdminDrawer.Screen name="AdminJobs" component={AdminJobsScreen} options={{ drawerLabel: 'Career & Jobs' }} />
+        <AdminDrawer.Screen name="AdminEvents" component={AdminEventsScreen} options={{ drawerLabel: 'Campus Events' }} />
+        <AdminDrawer.Screen name="AdminPanel" component={AdminPanelScreen} options={{ drawerLabel: 'Admin Console' }} />
+        <AdminDrawer.Screen name="Messages" component={MessagesScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+        <AdminDrawer.Screen name="Support" component={ContributeScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+        <AdminDrawer.Screen name="Contribute" component={ContributeScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+        <AdminDrawer.Screen name="Notifications" component={NotificationsScreen} options={{ drawerItemStyle: { display: 'none' } }} />
       </AdminDrawer.Navigator>
     );
   }
@@ -579,17 +603,17 @@ function AdminTabs() {
           return <Render3DTabIcon name={iconName} focused={focused} isDarkMode={isDarkMode} theme={theme} label={label} />;
         },
         tabBarStyle: {
-          borderTopWidth: 1.5,
-          borderTopColor: theme.tabBarBorder || theme.border,
+          borderTopWidth: 1,
+          borderTopColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E2E8F0',
           paddingBottom: bottomPadding,
           paddingTop: 8,
-          height: 62 + bottomPadding,
-          backgroundColor: theme.tabBarBg || theme.card,
+          height: 60 + bottomPadding,
+          backgroundColor: isDarkMode ? '#070D1E' : '#FFFFFF',
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: -4 },
-          shadowOpacity: isDarkMode ? 0.45 : 0.07,
-          shadowRadius: 14,
-          elevation: 12
+          shadowOffset: { width: 0, height: -3 },
+          shadowOpacity: isDarkMode ? 0.45 : 0.08,
+          shadowRadius: 10,
+          elevation: 10
         },
       })}
     >
@@ -598,6 +622,10 @@ function AdminTabs() {
       <AdminTab.Screen name="AdminJobs" component={AdminJobsScreen} />
       <AdminTab.Screen name="AdminEvents" component={AdminEventsScreen} />
       <AdminTab.Screen name="AdminPanel" component={AdminPanelScreen} />
+      <AdminTab.Screen name="Messages" component={MessagesScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <AdminTab.Screen name="Support" component={ContributeScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <AdminTab.Screen name="Contribute" component={ContributeScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <AdminTab.Screen name="Notifications" component={NotificationsScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
     </AdminTab.Navigator>
   );
 }
@@ -607,39 +635,51 @@ function SuperAdminTabs() {
   const { theme, isDarkMode } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const showDrawer = Platform.OS === 'web' && width >= 768;
+  const showDrawer = Platform.OS === 'web' && width >= 1024;
   const bottomPadding = Math.max(insets.bottom, Platform.OS === 'ios' ? 24 : 10);
 
   if (showDrawer) {
     return (
       <SuperAdminDrawer.Navigator
+        drawerContent={(props) => <CustomDrawerContent {...props} portalLabel="SUPER ADMIN" profileRoute="AdminProfile" />}
         screenOptions={({ route }) => ({
           headerShown: false,
           drawerType: 'permanent',
           drawerStyle: {
-            width: 240,
-            borderRightWidth: 1,
-            borderRightColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E2E8F0',
-            backgroundColor: isDarkMode ? '#0A1224' : '#FFFFFF',
-            paddingTop: 20,
-            paddingHorizontal: 12,
+            width: 255,
+            borderRightWidth: 1.5,
+            borderRightColor: isDarkMode ? 'rgba(202, 160, 37, 0.3)' : '#E2E8F0',
+            backgroundColor: isDarkMode ? '#070D1E' : '#FFFFFF',
           },
           drawerItemStyle: {
-            borderRadius: 24,
-            paddingHorizontal: 12,
-            marginVertical: 4,
+            borderRadius: 12,
+            paddingHorizontal: 10,
+            marginVertical: 3,
           },
           drawerActiveBackgroundColor: isDarkMode ? 'rgba(202, 160, 37, 0.2)' : 'rgba(15, 44, 89, 0.08)',
           drawerActiveTintColor: isDarkMode ? '#CAA025' : '#0F2C59',
           drawerInactiveTintColor: isDarkMode ? '#CBD5E1' : '#475569',
-          drawerLabelStyle: { fontSize: 16, fontWeight: '700', marginLeft: -8 },
-          drawerIcon: ({ focused, color, size }) => {
-            if (route.name === 'SADashboard') return <Ionicons name={focused ? 'home' : 'home-outline'} size={22} color={color} />;
-            if (route.name === 'SAUsers') return <Ionicons name={focused ? 'people' : 'people-outline'} size={22} color={color} />;
-            if (route.name === 'SAJobs') return <Ionicons name={focused ? 'briefcase' : 'briefcase-outline'} size={22} color={color} />;
-            if (route.name === 'SAEvents') return <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={22} color={color} />;
-            if (route.name === 'SAPanel') return <Ionicons name={focused ? 'grid' : 'grid-outline'} size={22} color={color} />;
-            return null;
+          drawerLabelStyle: { fontSize: 14, fontWeight: '700', marginLeft: -4 },
+          drawerIcon: ({ focused, color }) => {
+            const activeColor = isDarkMode ? '#CAA025' : '#0F2C59';
+            let iconComp = null;
+            if (route.name === 'SADashboard') iconComp = <Ionicons name={focused ? 'home' : 'home-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'SAUsers') iconComp = <Ionicons name={focused ? 'people' : 'people-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'SAJobs') iconComp = <Ionicons name={focused ? 'briefcase' : 'briefcase-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'SAEvents') iconComp = <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={20} color={focused ? activeColor : color} />;
+            if (route.name === 'SAPanel') iconComp = <Ionicons name={focused ? 'grid' : 'grid-outline'} size={20} color={focused ? activeColor : color} />;
+            return (
+              <View style={{
+                width: 32,
+                height: 32,
+                borderRadius: 9,
+                backgroundColor: focused ? 'rgba(202, 160, 37, 0.22)' : 'transparent',
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+                {iconComp}
+              </View>
+            );
           }
         })}
       >
@@ -648,6 +688,10 @@ function SuperAdminTabs() {
         <SuperAdminDrawer.Screen name="SAJobs" component={AdminJobsScreen} initialParams={{ isSuperAdmin: true }} options={{ drawerLabel: 'Jobs' }} />
         <SuperAdminDrawer.Screen name="SAEvents" component={AdminEventsScreen} initialParams={{ isSuperAdmin: true }} options={{ drawerLabel: 'Events' }} />
         <SuperAdminDrawer.Screen name="SAPanel" component={SuperAdminDashboardScreen} initialParams={{ initialModule: null }} options={{ drawerLabel: 'Panel' }} />
+        <SuperAdminDrawer.Screen name="Messages" component={MessagesScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+        <SuperAdminDrawer.Screen name="Support" component={ContributeScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+        <SuperAdminDrawer.Screen name="Contribute" component={ContributeScreen} options={{ drawerItemStyle: { display: 'none' } }} />
+        <SuperAdminDrawer.Screen name="Notifications" component={NotificationsScreen} options={{ drawerItemStyle: { display: 'none' } }} />
       </SuperAdminDrawer.Navigator>
     );
   }
@@ -672,17 +716,17 @@ function SuperAdminTabs() {
           return <Render3DTabIcon name={iconName} focused={focused} isDarkMode={isDarkMode} theme={theme} label={label} />;
         },
         tabBarStyle: {
-          borderTopWidth: 1.5,
-          borderTopColor: theme.tabBarBorder || theme.border,
+          borderTopWidth: 1,
+          borderTopColor: isDarkMode ? 'rgba(202, 160, 37, 0.35)' : '#E2E8F0',
           paddingBottom: bottomPadding,
           paddingTop: 8,
-          height: 62 + bottomPadding,
-          backgroundColor: theme.tabBarBg || theme.card,
+          height: 60 + bottomPadding,
+          backgroundColor: isDarkMode ? '#070D1E' : '#FFFFFF',
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: -4 },
-          shadowOpacity: isDarkMode ? 0.45 : 0.07,
-          shadowRadius: 14,
-          elevation: 12
+          shadowOffset: { width: 0, height: -3 },
+          shadowOpacity: isDarkMode ? 0.45 : 0.08,
+          shadowRadius: 10,
+          elevation: 10
         },
       })}
     >
@@ -691,6 +735,10 @@ function SuperAdminTabs() {
       <SuperAdminTab.Screen name="SAJobs" component={AdminJobsScreen} initialParams={{ isSuperAdmin: true }} />
       <SuperAdminTab.Screen name="SAEvents" component={AdminEventsScreen} initialParams={{ isSuperAdmin: true }} />
       <SuperAdminTab.Screen name="SAPanel" component={SuperAdminDashboardScreen} initialParams={{ initialModule: null }} />
+      <SuperAdminTab.Screen name="Messages" component={MessagesScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <SuperAdminTab.Screen name="Support" component={ContributeScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <SuperAdminTab.Screen name="Contribute" component={ContributeScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
+      <SuperAdminTab.Screen name="Notifications" component={NotificationsScreen} options={{ tabBarItemStyle: { display: 'none' } }} />
     </SuperAdminTab.Navigator>
   );
 }
