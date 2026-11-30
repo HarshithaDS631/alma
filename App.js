@@ -571,10 +571,10 @@ function AdminTabs() {
         })}
       >
         <AdminDrawer.Screen name="AdminHome" component={AdminHomeScreen} options={{ drawerLabel: 'Dashboard Feed' }} />
-        <AdminDrawer.Screen name="AdminUsers" component={AdminUsersScreen} options={{ drawerLabel: 'Users & Approvals' }} />
-        <AdminDrawer.Screen name="AdminJobs" component={AdminJobsScreen} options={{ drawerLabel: 'Career & Jobs' }} />
-        <AdminDrawer.Screen name="AdminEvents" component={AdminEventsScreen} options={{ drawerLabel: 'Campus Events' }} />
-        <AdminDrawer.Screen name="AdminPanel" component={AdminPanelScreen} options={{ drawerLabel: 'Admin Console' }} />
+        <AdminDrawer.Screen name="AdminUsers" component={AdminUsersScreen} options={{ drawerLabel: 'Users' }} />
+        <AdminDrawer.Screen name="AdminJobs" component={AdminJobsScreen} options={{ drawerLabel: 'Jobs' }} />
+        <AdminDrawer.Screen name="AdminEvents" component={AdminEventsScreen} options={{ drawerLabel: 'Events' }} />
+        <AdminDrawer.Screen name="AdminPanel" component={AdminPanelScreen} options={{ drawerLabel: 'Panel' }} />
         <AdminDrawer.Screen name="Messages" component={MessagesScreen} options={{ drawerItemStyle: { display: 'none' } }} />
         <AdminDrawer.Screen name="Support" component={ContributeScreen} options={{ drawerItemStyle: { display: 'none' } }} />
         <AdminDrawer.Screen name="Contribute" component={ContributeScreen} options={{ drawerItemStyle: { display: 'none' } }} />

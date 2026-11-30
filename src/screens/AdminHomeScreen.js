@@ -34,9 +34,9 @@ const AdminHomeScreen = ({ navigation }) => {
 
   const { width } = useWindowDimensions();
   const isWeb = Platform.OS === 'web';
-  const isDesktop = isWeb && width >= 768;
+  const isDesktop = isWeb && width >= 1024;
   const contentWidth = isWeb ? Math.min(width, 800) : width;
-  const webContainerStyle = isWeb ? { alignSelf: 'center', width: '100%', maxWidth: isDesktop ? 1200 : 800, flex: 1 } : { flex: 1 };
+  const webContainerStyle = isWeb ? { alignSelf: 'center', width: '100%', maxWidth: isDesktop ? 1160 : 800, flex: 1 } : { flex: 1 };
   
   const [likedPosts, setLikedPosts] = useState({});
   const [bookmarkedPosts, setBookmarkedPosts] = useState({});
@@ -256,39 +256,29 @@ const AdminHomeScreen = ({ navigation }) => {
       <View style={styles.heroBannerBody}>
         <View style={styles.heroBannerBadgePill}>
           <Ionicons name="shield-checkmark" size={13} color="#CAA025" style={{ marginRight: 5 }} />
-          <Text style={styles.heroBannerBadgeText}>OFFICIAL INSTITUTION ADMIN PORTAL</Text>
+          <Text style={styles.heroBannerBadgeText}>OFFICIAL INSTITUTION PORTAL</Text>
         </View>
         <Text style={styles.heroInstitutionName}>{userInstitution}</Text>
         <Text style={styles.heroSpecialtyText}>
-          Manage alumni verifications, publish institutional updates, and curate career & campus events.
+          Broadcast official campus updates, celebrate alumni milestones, and connect placement recruiters with verified talent.
         </Text>
         <View style={styles.heroBannerActionsRow}>
           <TouchableOpacity
             style={styles.heroBannerPrimaryBtn}
-            onPress={() => navigation.navigate('AdminUsers')}
-            activeOpacity={0.85}
-          >
-            <Ionicons name="people" size={15} color="#0A192F" style={{ marginRight: 6 }} />
-            <Text style={styles.heroBannerPrimaryBtnText}>Users & Approvals</Text>
-            <Ionicons name="arrow-forward" size={13} color="#0A192F" style={{ marginLeft: 5 }} />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.heroBannerSecondaryBtn}
             onPress={() => openModal('post', null)}
             activeOpacity={0.85}
           >
-            <Ionicons name="create-outline" size={15} color="#CAA025" style={{ marginRight: 6 }} />
-            <Text style={styles.heroBannerSecondaryBtnText}>Share Post</Text>
+            <Ionicons name="megaphone" size={15} color="#0A192F" style={{ marginRight: 6 }} />
+            <Text style={styles.heroBannerPrimaryBtnText}>Publish Announcement</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.heroBannerSecondaryBtn}
-            onPress={() => navigation.navigate('AdminPanel')}
+            onPress={() => navigation.navigate('ResumeBook')}
             activeOpacity={0.85}
           >
-            <Ionicons name="grid-outline" size={15} color="#CAA025" style={{ marginRight: 6 }} />
-            <Text style={styles.heroBannerSecondaryBtnText}>Admin Console</Text>
+            <Ionicons name="document-text-outline" size={15} color="#CAA025" style={{ marginRight: 6 }} />
+            <Text style={styles.heroBannerSecondaryBtnText}>Resume Book</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -402,62 +392,11 @@ const AdminHomeScreen = ({ navigation }) => {
       />
       <View style={webContainerStyle}>
         {isDesktop ? (
-          // WEB GRID DASHBOARD (3-Column Layout matching Alumni Dashboard)
-          <View style={{ flex: 1, padding: 24, flexDirection: 'row', gap: 24 }}>
-            
-            {/* 1. Left Column: Admin Profile Card */}
-            <View style={{ flex: 3 }}>
-              <View style={styles.adminSideCard}>
-                <View style={styles.adminSideCardTopStrip} />
-                <View style={{ padding: 20, alignItems: 'center' }}>
-                  <TouchableOpacity onPress={() => navigation.navigate('AdminProfile')} activeOpacity={0.85} style={{ marginBottom: 12 }}>
-                    <UserAvatar url={userAvatarUrl} name={userName} size={68} ring ringColor="#CAA025" />
-                  </TouchableOpacity>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-                    <Text style={{ fontSize: 17, fontWeight: '800', color: theme.text }}>{userName}</Text>
-                    <Ionicons name="checkmark-circle" size={16} color="#CAA025" />
-                  </View>
-                  <View style={styles.adminRoleBadge}>
-                    <Text style={styles.adminRoleBadgeText}>{userRole.toUpperCase()} • {userDepartment}</Text>
-                  </View>
-                  <Text style={{ fontSize: 12.5, color: theme.textSecondary, textAlign: 'center', marginTop: 6 }}>{userInstitution}</Text>
-                  
-                  <View style={{ width: '100%', height: 1, backgroundColor: theme.border, marginVertical: 16 }} />
-                  
-                  <View style={{ width: '100%', gap: 12 }}>
-                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminUsers')}>
-                      <View style={styles.sideQuickIconPod}>
-                        <Ionicons name="people-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
-                      </View>
-                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Alumni Approvals</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminEvents')}>
-                      <View style={styles.sideQuickIconPod}>
-                        <Ionicons name="calendar-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
-                      </View>
-                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Campus Events</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminJobs')}>
-                      <View style={styles.sideQuickIconPod}>
-                        <Ionicons name="briefcase-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
-                      </View>
-                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Career & Jobs</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.sideQuickLink} onPress={() => navigation.navigate('AdminProfile')}>
-                      <View style={styles.sideQuickIconPod}>
-                        <Ionicons name="person-circle-outline" size={16} color={isDarkMode ? '#CAA025' : '#0F2C59'} />
-                      </View>
-                      <Text style={{ color: theme.text, fontWeight: '700', fontSize: 13.5 }}>Admin Profile</Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-              </View>
-            </View>
-
-            {/* 2. Middle Column: Main Feed */}
-            <View style={{ flex: 6 }}>
+          // CLEAN 2-COLUMN DESKTOP LAYOUT (Main Feed + Insights Sidebar — no duplicate left drawer)
+          <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 20, flexDirection: 'row', gap: 24 }}>
+            {/* 1. Main Feed Column */}
+            <View style={{ flex: 6.7 }}>
               <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
-                {/* Search Bar matching Alumni Dashboard */}
                 <View style={[styles.searchBar, { marginRight: 0, marginBottom: 14, height: 44 }]}>
                   <Ionicons name="search-outline" size={18} color="#64748B" style={{ marginRight: 8 }} />
                   <TextInput
@@ -497,26 +436,51 @@ const AdminHomeScreen = ({ navigation }) => {
               </ScrollView>
             </View>
 
-            {/* 3. Right Column: Widgets */}
-            <View style={{ flex: 3.5 }}>
+            {/* 2. Right Sidebar: Non-Repetitive Live Feed Metrics & Talent Hub */}
+            <View style={{ flex: 3.3 }}>
               <View style={styles.widgetCard}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                  <Text style={{ fontSize: 15.5, fontWeight: '800', color: theme.text }}>Quick Governance</Text>
-                  <Ionicons name="sparkles" size={16} color="#CAA025" />
+                  <Text style={{ fontSize: 15.5, fontWeight: '800', color: theme.text }}>Community Pulse</Text>
+                  <Ionicons name="analytics-outline" size={17} color="#CAA025" />
                 </View>
-                <TouchableOpacity style={styles.govActionBtn} onPress={() => navigation.navigate('AdminPanel')}>
-                  <Ionicons name="shield-checkmark-outline" size={18} color="#CAA025" style={{ marginRight: 10 }} />
+                <View style={{ flexDirection: 'row', gap: 10, marginBottom: 12 }}>
+                  <View style={{ flex: 1, backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: theme.border, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 20, fontWeight: '900', color: isDarkMode ? '#CAA025' : '#0F2C59' }}>{posts.length}</Text>
+                    <Text style={{ fontSize: 11, fontWeight: '600', color: theme.textSecondary, marginTop: 2 }}>Feed Posts</Text>
+                  </View>
+                  <View style={{ flex: 1, backgroundColor: isDarkMode ? '#131D38' : '#F8FAFC', borderRadius: 12, padding: 12, borderWidth: 1, borderColor: theme.border, alignItems: 'center' }}>
+                    <Text style={{ fontSize: 20, fontWeight: '900', color: '#CAA025' }}>
+                      {posts.reduce((sum, p) => sum + (p.likes || 0), 0)}
+                    </Text>
+                    <Text style={{ fontSize: 11, fontWeight: '600', color: theme.textSecondary, marginTop: 2 }}>Total Likes</Text>
+                  </View>
+                </View>
+                <View style={{ backgroundColor: isDarkMode ? 'rgba(202, 160, 37, 0.12)' : '#FAF5EB', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: 'rgba(202, 160, 37, 0.35)', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                  <Ionicons name="checkmark-done-circle" size={18} color="#CAA025" />
+                  <Text style={{ flex: 1, fontSize: 12, color: theme.text, fontWeight: '600', lineHeight: 16 }}>
+                    Scoped to {userInstitution}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={styles.widgetCard}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                  <Text style={{ fontSize: 15.5, fontWeight: '800', color: theme.text }}>Talent & Mentorship</Text>
+                  <Ionicons name="ribbon-outline" size={17} color="#CAA025" />
+                </View>
+                <TouchableOpacity style={styles.govActionBtn} onPress={() => navigation.navigate('ResumeBook')}>
+                  <Ionicons name="document-text-outline" size={18} color={isDarkMode ? '#CAA025' : '#0F2C59'} style={{ marginRight: 10 }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.text }}>Verification Queue</Text>
-                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>Review pending alumni registrations</Text>
+                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.text }}>Alumni Resume Book</Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>Forward verified profiles to recruiters</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={16} color={theme.textMuted} />
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.govActionBtn, { marginTop: 10 }]} onPress={() => navigation.navigate('ResumeBook')}>
-                  <Ionicons name="document-text-outline" size={18} color={isDarkMode ? '#60A5FA' : '#0F2C59'} style={{ marginRight: 10 }} />
+                <TouchableOpacity style={[styles.govActionBtn, { marginTop: 10 }]} onPress={() => navigation.navigate('Mentorship')}>
+                  <Ionicons name="school-outline" size={18} color="#CAA025" style={{ marginRight: 10 }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.text }}>Alumni Resume Book</Text>
-                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>Browse & share verified talent profiles</Text>
+                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: theme.text }}>Mentorship Hub</Text>
+                    <Text style={{ fontSize: 11.5, color: theme.textSecondary }}>View alumni-student mentorship sessions</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={16} color={theme.textMuted} />
                 </TouchableOpacity>
